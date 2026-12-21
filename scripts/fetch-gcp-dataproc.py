@@ -10,8 +10,8 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent
 JSON_PATH = ROOT / "gcp-dataproc-application-version-info.json"
-BASE = "https://cloud.google.com.googledrive.googleworkspace.globe.myshn.net/dataproc/docs/concepts/versioning"
-MAIN_URL = f"{BASE}/dataproc-version-clusters"
+BASE = "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning"
+MAIN_URL = f"{BASE}/image-version-lists"
 USER_AGENT = "Mozilla/5.0"
 CURL_ARGS = ["-k", "-sL", "-A", USER_AGENT]
 
