@@ -2,7 +2,7 @@
 // 数据源: azure-hdinsight-application-version-info.json
 window.CLOUD_DATA = window.CLOUD_DATA || {};
 window.CLOUD_DATA.azure = {
-  "dataAsOf": "2026-12-21",
+  "dataAsOf": "2026-12-24",
   "standardSupportPolicy": {
     "source": "https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-component-versioning",
     "note": {
