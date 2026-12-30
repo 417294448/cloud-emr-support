@@ -1,4 +1,4 @@
-// 将四个厂商 JSON 的「描述性文本」从「字符串」升级为「{en, zh}」双语结构，覆盖两类：
+// 将各厂商 JSON 的「描述性文本」从「字符串」升级为「{en, zh}」双语结构，覆盖两类：
 //   1. applicationDescriptions   —— 每个组件的一句话简介（前端按当前语言渲染，缺 zh 回退 en）
 //   2. standardSupportPolicy.note / .milestones —— 支持政策横幅里的说明文字（同上）
 // 用法：
@@ -20,6 +20,8 @@ const FILES = [
   'azure-hdinsight-application-version-info.json',
   'gcp-dataproc-application-version-info.json',
   'aliyun-emr-application-version-info.json',
+  'huawei-mrs-application-version-info.json',
+  'oracle-bds-application-version-info.json',
 ];
 
 // ---- 组件描述翻译表：归一化键 → { en?, zh } ----
@@ -106,6 +108,34 @@ const TRANSLATIONS = {
   starrocks2: { zh: 'StarRocks 2.x，一个基于 MPP 的实时分析型数据库。' },
   starrocks3: { zh: 'StarRocks 3.x，一个基于 MPP 的实时分析型数据库。' },
   yarn: { zh: 'Yet Another Resource Negotiator（YARN），集群资源管理与作业调度层，是大多数 EMR 工作负载的底座。' },
+
+  // ---- 华为云 MRS 专有 ----
+  alluxio: { zh: 'Alluxio，一个数据编排层，将远端存储中的数据缓存到靠近计算引擎的位置以加速访问。' },
+  dbservice: { zh: 'DBService，MRS 集群内部使用的高可用关系型数据库，用于存储 Hive、Hue、Oozie 等组件的元数据。' },
+  guardian: { zh: 'Guardian，存算分离场景下为 HDFS、Hive、Spark、Loader、HetuEngine 等服务提供访问 OBS 临时认证凭据及细粒度权限控制的服务。' },
+  hetuengine: { zh: 'HetuEngine，华为自研的高性能交互式 SQL 分析引擎，支持跨源、跨域的联邦查询。' },
+  iotdb: { zh: 'Apache IoTDB，一个面向物联网场景的时序数据库，用于时序数据的写入、存储与分析。' },
+  jobgateway: { zh: 'JobGateway，大数据作业提交网关组件，提供 REST API 方式提交 Spark、Flink、Hive 等作业的能力。' },
+  krbserver: { zh: 'KrbServer，MRS 集群内部的 Kerberos 认证服务（KDC），为各组件提供统一的安全认证。' },
+  ldapserver: { zh: 'LdapServer，MRS 集群内部的 LDAP 目录服务，存储集群认证所需的用户与用户组信息。' },
+  ldms: { zh: 'LDMS（LakeHouse Data Management Service），LakeHouse 生态中的管理服务，通过异步表服务、监控与告警简化 Hudi 湖仓表的管理与维护。' },
+  loader: { zh: 'Loader，基于开源 Sqoop 的 MRS 数据迁移组件，用于在大数据集群与关系型数据库、文件系统之间批量导入导出数据。' },
+  mapreduce: { zh: 'Hadoop MapReduce，运行于 YARN 之上的批处理计算框架。' },
+  memartscc: { zh: 'MemArtsCC，存算分离场景下的计算侧分布式缓存，用于加速对 OBS 的数据访问。' },
+  memartsstore: { zh: 'MemArtsStore，华为自研的高可用写缓存服务，主要用作大数据应用的 Remote Shuffle Service。' },
+  mrsmanager: { zh: 'MRS Manager（FusionInsight Manager），MRS 集群统一运维管理平台，负责服务的安装、监控、配置与告警管理。' },
+  opentsdb: { zh: 'OpenTSDB，一个构建在 HBase 之上的可扩展时序数据库。' },
+  storm: { zh: 'Apache Storm，一个分布式实时流处理系统。' },
+
+  // ---- Oracle BDS 专有 ----
+  apacheparquetmr: { zh: 'Apache Parquet MR，Parquet 列式文件格式的 Java 实现，供 MapReduce、Hive、Spark 等读写 Parquet 文件。' },
+  infrsolr: { zh: 'Ambari Infra Solr，内置的 Solr 实例，用于存储并索引 Apache Ranger 审计日志。' },
+  defaultjavaruntime: { zh: 'ODH 各组件默认使用的 Java 运行时。' },
+  hdfsconnector: { zh: 'OCI HDFS Connector，使 Hadoop 和 Spark 能将 OCI 对象存储当作 Hadoop 兼容文件系统进行读写。' },
+  kerberos: { zh: 'MIT Kerberos，为安全（启用 Kerberos 的）集群提供网络身份认证。' },
+  odhutilities: { zh: 'ODH Utilities，随 ODH 一同提供的 Oracle 辅助工具与库，用于集群运维。' },
+  oraah: { zh: 'Oracle R Advanced Analytics for Hadoop（ORAAH），一个 R 语言接口，可在 Hadoop 与 Spark 上运行并行分析与机器学习。' },
+  schemaregistry: { zh: 'Schema Registry，一个集中式仓库，用于管理 Kafka 消息的 Schema 及其版本。' },
 };
 
 // ---- 支持政策说明文本（standardSupportPolicy.note / .milestones）翻译表 ----
@@ -115,13 +145,23 @@ const POLICY_NOTE_ZH = {
   gcp: 'Managed Service for Apache Spark（前身为 Dataproc）按镜像版本发布 "Supported until" 与 "Available until" 日期，而非单独的 Standard/Basic 支持层级。超过 supported-until 日期后，该镜像版本不再推荐用于新建集群；超过 available-until 日期后，则完全无法选择。',
   aliyun: '阿里云 EMR on ECS 通过 GA、EOM、EOS 三个阶段管理每个发行版本的生命周期。',
   aws: 'Amazon EMR 各 release 遵循统一的生命周期：标准支持（自首次发布起 24 个月），随后（如适用）为扩展支持、停止支持，最终生命周期终止。历史版本由 Bridge Support 覆盖至 August 31, 2026。具体日期因版本而异。',
+  huawei: 'MRS 提供普通版（a.b.c.d）与 LTS 版（a.b.c-LTS.d）两种集群版本。EOM 为版本发布后 2 年，EOFS 为 EOM 后 1 年，EOS 为 EOFS 后 0.5 年。LTS 版集群支持跨一个大版本的原地升级；普通版集群不支持升级，需迁移至新版本。集群内各组件不支持单独升级。未标记为全网开放的版本处于受限使用阶段，需提交工单申请开通。',
+  oracle: 'Big Data Service 按季度发布软件更新（ODH 组件更新、CVE 修复、OS 更新）。仅当集群的 BDS 版本为最新版本（N）或其之前的两个版本（N-1、N-2）时才获得支持；Oracle 不公布固定的支持截止日期。组件以 Oracle Distribution including Apache Hadoop（ODH）的形式交付。',
 };
 
-// Aliyun 的生命周期里程碑（GA/EOM/EOS）释义。
+// 生命周期里程碑释义，按「厂商 dataKey」分组 —— 同名里程碑在不同厂商含义不同
+// （如 Aliyun 的 EOM 名义上为 GA + 3 年，华为云 MRS 的 EOM 为发布后 2 年），不能跨厂商复用。
 const POLICY_MILESTONES_ZH = {
-  GA: 'General Availability（正式发布）— 该版本已发布，可用于生产环境，并提供技术支持与 SLA 保障。',
-  EOM: 'End of Market（停止销售）— 名义上为 GA 日期 + 3 年。此后无法基于该版本新建集群，存量集群仍继续获得技术支持与 SLA 保障。',
-  EOS: 'End of Service & Support（停止服务与支持）— 至少为 EOM 日期 + 1 年。所有技术支持与 SLA 保障终止，请在此日期前迁移离开该版本。',
+  aliyun: {
+    GA: 'General Availability（正式发布）— 该版本已发布，可用于生产环境，并提供技术支持与 SLA 保障。',
+    EOM: 'End of Market（停止销售）— 名义上为 GA 日期 + 3 年。此后无法基于该版本新建集群，存量集群仍继续获得技术支持与 SLA 保障。',
+    EOS: 'End of Service & Support（停止服务与支持）— 至少为 EOM 日期 + 1 年。所有技术支持与 SLA 保障终止，请在此日期前迁移离开该版本。',
+  },
+  huawei: {
+    EOM: '停止销售 — 停止该云服务版本的部署，现网中不再部署该版本。',
+    EOFS: '停止全面支持 — 停止普通软件 BUG 修复，仅执行致命问题修复、安全类问题修复以及升级等操作。',
+    EOS: '停止服务 — 停止该云服务版本的使用，现网版本需要升级到新的云服务版本。',
+  },
 };
 
 // 归一化组件名：小写并去除非字母数字。如 "OSS-HDFS"→"osshdfs"、"DLF-Auth"→"dlfauth"。
@@ -188,7 +228,8 @@ FILES.forEach(function (file) {
   const data = JSON.parse(fs.readFileSync(fullPath, 'utf-8'));
   const dataKey = file.replace('-application-version-info.json', '')
     .replace('aws-emr', 'aws').replace('azure-hdinsight', 'azure')
-    .replace('gcp-dataproc', 'gcp').replace('aliyun-emr', 'aliyun');
+    .replace('gcp-dataproc', 'gcp').replace('aliyun-emr', 'aliyun')
+    .replace('huawei-mrs', 'huawei').replace('oracle-bds', 'oracle');
 
   let upgraded = 0;
   let already = 0;
@@ -234,7 +275,7 @@ FILES.forEach(function (file) {
       const cur = policy.milestones[ms];
       if (isBilingual(cur)) { already++; return; }
       const en = typeof cur === 'string' ? cur : '';
-      const zh = POLICY_MILESTONES_ZH[ms];
+      const zh = (POLICY_MILESTONES_ZH[dataKey] || {})[ms];
       if (zh) {
         policy.milestones[ms] = { en: en, zh: zh };
         upgraded++;

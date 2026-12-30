@@ -16,7 +16,7 @@
 
 | 依赖 | 版本要求 |
 |---|---|
-| Python | 3.8+（建议 3.10+），并安装 `beautifulsoup4`（`pip install beautifulsoup4`） — GCP Dataproc 与阿里云 EMR 两个数据源的页面解析依赖 `bs4`/`BeautifulSoup` |
+| Python | 3.8+（建议 3.10+），并安装 `beautifulsoup4`（`pip install beautifulsoup4`） — GCP Dataproc、阿里云 EMR、华为云 MRS、Oracle BDS 的页面解析依赖 `bs4`/`BeautifulSoup` |
 | Node.js | 18.0+ — 所有 build/verify/promote 脚本（`scripts/build-data.js`、`scripts/verify-*-queries.js`、`.claude/skills/build-emr-console/scripts/build-index-new.js`）均要求 Node 运行时 |
 | curl | 任意现代版本 — 各云厂商文档站点对内置 web fetch 工具均有限制，实际抓取通过 `curl -sL -A "Mozilla/5.0" <url>` 完成 |
 
@@ -30,8 +30,10 @@ file has actually changed** (e.g. `git status` / `git diff --stat` against the
 working tree, or simply confirm with the user which JSON file they edited). If
 **none** of `aws-emr-application-version-info.json`,
 `azure-hdinsight-application-version-info.json`,
-`gcp-dataproc-application-version-info.json`, or
-`aliyun-emr-application-version-info.json` has been modified, **stop immediately
+`gcp-dataproc-application-version-info.json`,
+`aliyun-emr-application-version-info.json`,
+`huawei-mrs-application-version-info.json`, or
+`oracle-bds-application-version-info.json` has been modified, **stop immediately
 — do not run any of the build/verify/promote steps below.** Rebuilding from
 unchanged JSON sources produces byte-identical output and only churns
 `index.html` / `index-old.html` for no benefit. When in doubt, ask the user
@@ -43,12 +45,15 @@ The console (`index.html`) is assembled from several files per cloud provider:
 a JSON data source (`aws-emr-application-version-info.json`,
 `azure-hdinsight-application-version-info.json`,
 `gcp-dataproc-application-version-info.json`,
-`aliyun-emr-application-version-info.json`), a build step
+`aliyun-emr-application-version-info.json`,
+`huawei-mrs-application-version-info.json`,
+`oracle-bds-application-version-info.json`), a build step
 (`scripts/build-data.js`) that turns each one into `data/<provider>-data.js`,
 and a pair of plain JS files per provider (`aws-emr-queries.js` +
 `aws-emr-view.js`, `azure-hdinsight-queries.js` + `azure-hdinsight-view.js`,
 `gcp-dataproc-queries.js` + `gcp-dataproc-view.js`, `aliyun-emr-queries.js` +
-`aliyun-emr-view.js`) plus the shared `dom-utils.js`, `i18n.js`, `app.js`,
+`aliyun-emr-view.js`, `huawei-mrs-queries.js` + `huawei-mrs-view.js`,
+`oracle-bds-queries.js` + `oracle-bds-view.js`) plus the shared `dom-utils.js`, `i18n.js`, `app.js`,
 `theme.js`, and `style.css` that `index.html` loads via `<script>`/`<link>`
 tags.
 
@@ -79,13 +84,17 @@ treat a `dist/` build output.
 
 When a new provider gets its own JSON source, queries file, and view file
 following the same pattern, wire it into all three places that currently know
-about the existing four providers:
+about the existing six providers:
 
 1. `scripts/build-data.js` — add an entry to the `PROVIDERS` array so its
    JSON gets built into `data/<provider>-data.js`.
 2. `app.js` — add an entry to its `PROVIDERS` array with the new
    `view: window.<Provider>View`, or the tab will stay stuck showing
-   "Not yet supported" even once the JSON and view file exist.
+   "Not yet supported" even once the JSON and view file exist. Also add the
+   vendor's brand SVG to `PROVIDER_LOGOS` (single-colour, no `fill` — the
+   runtime injects `currentColor`; the Simple Icons CDN
+   `https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/<name>.svg` is a
+   good source — copy the `d` attribute programmatically, never retype it).
 3. `.claude/skills/build-emr-console/scripts/build-index-new.js` — add
    `read()` calls for its data/queries/view files (in the same relative order
    as the existing providers: data file, then shared files, then each
@@ -94,6 +103,36 @@ about the existing four providers:
    in the same file. This script's template is the *only* place the page
    structure is defined now — see the note below about `index.html` no
    longer being a hand-edited file.
+
+Those three are what make the tab *work*. A complete onboarding (as done for
+Huawei Cloud MRS and Oracle BDS) also touches:
+
+4. `scripts/fetch-<provider>.py` — the scraper. Follow the existing ones:
+   `curl` with `encoding="utf-8", errors="replace"`, stamp `dataAsOf` with
+   `date.today()`, keep `existing["standardSupportPolicy"]` (fall back to a
+   `DEFAULT_POLICY` constant on first run) and keep existing
+   `applicationDescriptions` for components still present, and print the
+   names of new components that still lack a description.
+5. `scripts/verify-<provider>-queries.js` — sample-data assertions for every
+   query function, plus **real-JSON invariants** for the type/shape
+   assumptions the view makes (array vs string fields, cleaned component
+   names, normalized dates/status values).
+6. `scripts/i18n-descriptions.js` — add the JSON to `FILES`, extend the
+   `dataKey` `.replace()` chain, add `POLICY_NOTE_ZH[<dataKey>]`, and if the
+   provider has milestone definitions add `POLICY_MILESTONES_ZH[<dataKey>]`
+   (milestones are keyed **per provider** — Aliyun's EOM and Huawei's EOM mean
+   different things). Add `TRANSLATIONS` entries for vendor-specific
+   components.
+7. `i18n.js` — update `headerSubtitle` (both languages, it lists every
+   provider) and add keys for any new labels the view uses.
+8. `README.md` — "Currently covers", project structure, and Data Sources table.
+9. The provider recipe in this file (below) and, after editing this file,
+   `node .claude/skills/build-emr-console/scripts/sync-rule.js` to regenerate
+   the Trae mirror `.trae/rules/build-emr-console.md`.
+
+A provider-specific 5th sub-tab is fine when the vendor publishes data that
+doesn't fit the four standard modes (e.g. Oracle's BDS release map) — append it to that view's `MODES` array with its own
+`labelKey`; the other providers keep four modes.
 
 The new provider's JSON should also follow the `dataAsOf` convention
 (documented above under **Data freshness (`dataAsOf`)**) and its view should
@@ -156,14 +195,14 @@ snapshot is.
 The `scripts/fetch-*.py` scrapers stamp it themselves with
 `date.today().isoformat()` at fetch time, so a re-fetch always advances it to
 the latest fetch date; do **not** substitute the build timestamp
-(`build-index-new.js` run time) for it. All four scrapers now do this. Leave a
+(`build-index-new.js` run time) for it. All six scrapers now do this. Leave a
 provider's `dataAsOf` untouched during an incremental update where you did not
 re-fetch that provider.
 
 The scrapers must also decode curl output as UTF-8 explicitly — on Windows,
 `subprocess.run(..., capture_output=True)` defaults to the locale encoding
 (GBK) and throws `UnicodeDecodeError` on UTF-8 vendor pages; pass
-`encoding="utf-8", errors="replace"`. All four scrapers now do this.
+`encoding="utf-8", errors="replace"`. All six scrapers now do this.
 
 Each provider's JSON is hand-curated from a different vendor docs site with a
 different page structure and a different extraction quirk. There's no single
@@ -180,11 +219,14 @@ one-off investigation.
 **Important: rediscover the version list every time, don't trust the examples
 below.** Every specific release/version number named in this section (AWS's
 4.x–7.x, Azure's 5.1/5.0/4.0, GCP's 3.0/2.3/2.2/2.1, Alibaba Cloud's
-EMR-5.20.x/EMR-3.54.x as the newest rows) is a snapshot of what existed when
+EMR-5.20.x/EMR-3.54.x as the newest rows, Huawei's MRS 3.6.0-LTS.x, Oracle's
+BDS 3.4.0 / ODH 2.2.2) is a snapshot of what existed when
 this skill was last updated — it drifts. AWS will eventually publish an 8.x
 series, GCP's 3.0 preview will go GA and probably get sibling minor versions,
 Azure's 5.1 will stop being the newest row, Alibaba Cloud will keep shipping
-new EMR-5.x/EMR-3.x minor versions on its usual cadence. Treat each
+new EMR-5.x/EMR-3.x minor versions on its usual cadence, Huawei will add a
+new LTS column and move old ones to the offline table, Oracle ships a new BDS
+release roughly quarterly. Treat each
 provider's main listing page as the live source of truth: re-fetch it fresh,
 parse **whatever** version links/table rows it currently contains, and follow
 **all** of them — don't hardcode the counts or numbers below into a script or
@@ -412,11 +454,124 @@ so you fetch and merge both.
   matching entry in the series objects, kept so that history isn't silently
   dropped).
 
+### Huawei Cloud MRS → `huawei-mrs-application-version-info.json`
+
+Scraper: `python scripts/fetch-huawei-mrs.py`. Like Alibaba Cloud, component
+versions and lifecycle dates live on **two separate pages** that get merged.
+
+- Component versions: start at
+  `https://support.huaweicloud.com/intl/zh-cn/productdesc-mrs/mrs_08_0005.html`
+  ("MRS组件版本一览表"). Plain static HTML — no JSON-in-`<script>` extraction
+  needed, unlike Alibaba Cloud. It has **two** tables, told apart by the `<h4>`
+  heading (and `<caption>`) right before each:
+  - "组件及版本号信息" / 表1 — **currently offered** versions;
+  - "组件及版本号信息（已下线版本）" / 表2 — **offline (retired)** versions.
+  Header cell 1 is "MRS支持的组件"; the remaining header cells are the release
+  labels (as of this writing `MRS 3.2.0-LTS.x` … `MRS 3.6.0-LTS.x` in 表1 and
+  `MRS 1.9.x`, `MRS 3.0.5`, `MRS 3.1.0`, `MRS 3.1.5`, `MRS 3.1.2-LTS.x` in 表2).
+  Both tables list releases **oldest → newest left-to-right**; the scraper
+  sorts each table newest-first and concatenates current + offline, so
+  `releases[0]` is the newest offered version. `-` means "not shipped" → `null`.
+  When Huawei ships a new version, expect a new column in 表1 and the oldest
+  表1 column to move to 表2 — the heading-based split handles that.
+- **Component-name cleanup.** Strip trailing full-width parenthetical notes
+  (`Hudi（包含在Spark中）` → `Hudi`, `Phoenix（包含在HBase中）` → `Phoenix`;
+  the "bundled with Spark/HBase" fact lives in the description instead), and
+  normalize `Yarn` → `YARN` and `Opentsdb` → `OpenTSDB` (the two tables spell
+  them differently). `Spark / Spark2x` is kept verbatim — it's MRS's own name.
+- Lifecycle: `https://support.huaweicloud.com/intl/zh-cn/bulletin-mrs/mrs_13_000014.html`
+  ("MRS集群版本生命周期"; the component page links to it). One term table
+  (EOM / EOFS / EOS definitions) plus **two** lifecycle tables — Normal
+  versions and LTS versions — each with columns 版本名称 | 状态 | 发布时间 |
+  停止销售日（EOM）| 停止全面支持日（EOFS）| 停止服务日（EOS）. Find them by
+  header cell 1 containing "版本名称"; locate columns by keyword, not position.
+  Dates are `YYYY.M.D` → normalized to ISO `YYYY-MM-DD`. Status values are
+  `EOS`/`EOFS`/`EOM`/`已发布`; `已发布` is stored as the constant `Released` and
+  translated in the view (`statusReleased`). **A bold version name means
+  "全网开放" (open to all)**; every other version is restricted and needs a
+  support ticket → stored as `openToAll: true/false`. Huawei's policy: EOM =
+  release + 2 years, EOFS = EOM + 1 year, EOS = EOFS + 6 months.
+  This table includes versions with no component data at all (MRS 1.3.x,
+  FusionInsight 6.5.1, …) — keep them in the JSON for history (like Aliyun's
+  `retiredSeriesLifecycle`), even though the UI only shows rows matched to a
+  component-table release.
+- **Release label → lifecycle row mapping** (`match_lifecycle_keys()` in the
+  scraper, stored as `releaseInfo[release].lifecycleKeys`, an **array**):
+  exact name match first (`MRS 3.1.0`, `MRS 1.9.x`); else a `.x` label maps to
+  its base row plus patch rows (`MRS 3.6.0-LTS.x` → `MRS 3.6.0-LTS` and
+  `MRS 3.6.0-LTS.1`); else fall back to the `a.b.x` row (`MRS 3.0.5` →
+  `MRS 3.0.x`). An empty array means "not published yet", same as Alibaba
+  Cloud — not an error. The query layer never re-derives this mapping.
+- Resulting JSON shape: top-level `dataAsOf`, `standardSupportPolicy`
+  (`source`, `lifecycleSource`, bilingual `note`, bilingual `milestones`
+  EOM/EOFS/EOS), `applicationDescriptions`, `releases` (flat, newest first,
+  current before offline), `releaseInfo` (release → `{catalog:
+  "current"|"offline", lifecycleKeys: [...]}`), `applications` (app →
+  `{release: version|null}`), and `lifecycle` (array of `{version, track:
+  "LTS"|"Normal", status, releaseDate, eom, eofs, eos, openToAll}` in page
+  order — Normal table then LTS table, each oldest-first).
+- View: the four standard modes only (a standalone full-lifecycle-table mode
+  was tried and removed at the user's request — don't re-add it). "By
+  release" shows the catalog tile and the matched lifecycle rows as a small
+  table (there can be several — base + patches).
+
+### Oracle Big Data Service → `oracle-bds-application-version-info.json`
+
+Scraper: `python scripts/fetch-oracle-bds.py`. Everything is on **one** page:
+`https://docs.oracle.com/en-us/iaas/Content/bigdata/overview.htm` (static
+HTML, plain `curl` works). The page also has unrelated tables (shapes,
+quotas, events, work requests) — identify the ones you need by header cell 1
+and by the preceding `<h2>/<h3>` title, never by table index.
+
+- **BDS release table** — title "Big Data Service Release and Update
+  Versions", header cell 1 "Big Data Service Release". Columns: Big Data
+  Service Release | ODH Version | JDK Version | OS Version | Linux Version.
+  Rows are newest first (as of this writing 3.4.0 … 3.0.25). The ODH Version
+  cell can hold **several** ODH builds, one per `<p>` (e.g. 3.0.27 ships
+  `ODH 2.0.8.45`, `ODH 1.1.12.16`, `ODH 0.9.10.6`) → stored as an
+  `odhVersions` **array** (the view `.join()`s it — the opposite of GCP's
+  string `osImages`; verify script asserts the type).
+- **Support policy:** the page states only the latest BDS release (N) and the
+  two before it (N-1, N-2) are supported; there are no calendar dates. The
+  scraper stamps `supportStatus` `N`/`N-1`/`N-2` on the first three rows and
+  `null` on the rest (rendered as "Outside N-2"). This assumes every row in
+  the table counts as one release, which is how the table reads today.
+- **Component tables** — header cell 1 "Component", title containing "ODH":
+  - "ODH 2.2.x Component Versions": one column per ODH version
+    (`ODH 2.2.0 | ODH 2.2.1 | ODH 2.2.2`, read the header each time);
+  - "ODH 2.x Based on Apache Hadoop 3.3.3" and "ODH 1.x Based on Apache Hadoop
+    3.1": `Component | Version` — the whole table is one release line whose
+    label (`ODH 2.x` / `ODH 1.x`) and Hadoop base come from the title.
+  Releases are sorted `ODH 2.2.2 > 2.2.1 > 2.2.0 > ODH 2.x > ODH 1.x`
+  (specific versions before the `.x` line of the same major).
+- **Component-name cleanup:** drop footnote `<sup>` markers before reading
+  text (otherwise `Apache Ranger 1`, `Apache Spark 3 2`), normalize
+  `Apache Spark 3` → `Apache Spark` and `Apache Zookeeper` →
+  `Apache ZooKeeper`, skip single-cell section rows ("Additional value added
+  service"), and split paired rows `Apache Ranger and InfrSolr | 2.3.0 and
+  0.1.0` into `Apache Ranger` = 2.3.0 and `InfrSolr` = 0.1.0.
+- **Footnotes:** numbered `<p>` paragraphs after a component table, up to the
+  next heading/table ("1 Ranger 2.5.0 doesn't allow …") → stored verbatim
+  (English, vendor text, not translated) in `releaseInfo[line].footnotes`.
+- **BDS → ODH line mapping** (`map_odh_build()`): an ODH build such as
+  `ODH 2.2.0.31` maps to `ODH 2.2.0` if that column exists, else to the major
+  line `ODH 2.x` / `ODH 1.x`; builds with no component table (`ODH 0.9.x`)
+  map to nothing but stay listed in `bdsReleases`. Stored as
+  `releaseInfo[line].bdsReleases` (array of BDS release names).
+- Resulting JSON shape: top-level `dataAsOf`, `standardSupportPolicy`
+  (`source`, bilingual `note`), `applicationDescriptions`, `releases` (ODH
+  lines, newest first), `releaseInfo` (line → `{title, hadoopBase,
+  footnotes: [], bdsReleases: []}`), `applications`, and `bdsReleases`
+  (array of `{release, odhVersions: [], jdk, os, linux, supportStatus}`).
+- View: four standard modes plus a 5th **BDS 版本映射 / BDS Release Map**
+  mode. "By release" shows the Hadoop base (when known), the BDS releases
+  shipping that ODH line, and the vendor footnotes.
+
 ## Steps to rebuild and promote
 
 **Prerequisite (re-stated from the guard at the top):** at least one
 `*-application-version-info.json` file must have been modified before you run
-anything in this section. If all four JSON files are unchanged from the last
+anything in this section. If all six JSON files are unchanged from the last
 committed state, stop here — there is nothing to publish, and running the
 steps below would only regenerate an identical `index.html` while needlessly
 rotating `index-old.html`.
@@ -429,14 +584,14 @@ want to be explicit about updating a single cloud, scope them to just that
 provider:
 
 ```
-node scripts/build-data.js <dataKey>          # dataKey: aws | azure | gcp | aliyun
+node scripts/build-data.js <dataKey>          # dataKey: aws | azure | gcp | aliyun | huawei | oracle
 node scripts/verify-<provider>-queries.js     # e.g. scripts/verify-gcp-dataproc-queries.js
 ```
 
-`build-data.js` without an argument still builds all four (the original,
+`build-data.js` without an argument still builds all six (the original,
 default behavior); passing a `dataKey` builds only that one provider's
-`data/<provider>-data.js` and leaves the other three untouched. Step 3 (the
-assemble-and-promote step) always bundles all four regardless of which one
+`data/<provider>-data.js` and leaves the others untouched. Step 3 (the
+assemble-and-promote step) always bundles all six regardless of which one
 you touched — that's intentional, see **Why this exists** above.
 
 **Keeping translations from going stale on incremental updates.** The usual
@@ -473,18 +628,19 @@ warning above will remind you to come back for it.
    ```
 
    This regenerates `data/aws-emr-data.js`, `data/azure-hdinsight-data.js`,
-   `data/gcp-dataproc-data.js`, and `data/aliyun-emr-data.js` from their
+   `data/gcp-dataproc-data.js`, `data/aliyun-emr-data.js`,
+   `data/huawei-mrs-data.js`, and `data/oracle-bds-data.js` from their
    respective JSON files, and validates that each JSON file is well-formed
    (it calls `JSON.parse` internally). If it errors, fix the JSON file it
    names before continuing — don't try to patch around it in a later step.
-   Pass a single `dataKey` (`aws`/`azure`/`gcp`/`aliyun`) as an argument to
-   rebuild just that one provider instead of all four.
+   Pass a single `dataKey` (`aws`/`azure`/`gcp`/`aliyun`/`huawei`/`oracle`) as an argument to
+   rebuild just that one provider instead of all six.
 
    As part of this step, `scripts/build-data.js` also compares each newly
    generated `data/*-data.js` against the previous version on disk and writes
    a unified human-readable changelog to
    `diffs/refresh-diff-<YYYY-MM-DD-HH-MM-SS>.txt`. The file is grouped by
-   provider (`AWS`, `AZURE`, `GCP`, `ALIYUN`) and summarizes `dataAsOf`
+   provider (`AWS`, `AZURE`, `GCP`, `ALIYUN`, `HUAWEI`, `ORACLE`) and summarizes `dataAsOf`
    changes, support-policy changes, added/removed releases, added/removed
    applications, and individual application version changes. Each build run
    creates a new timestamped file; older files are not deleted automatically,
@@ -497,15 +653,16 @@ warning above will remind you to come back for it.
    node scripts/verify-azure-hdinsight-queries.js
    node scripts/verify-gcp-dataproc-queries.js
    node scripts/verify-aliyun-emr-queries.js
+   node scripts/verify-huawei-mrs-queries.js
+   node scripts/verify-oracle-bds-queries.js
    ```
 
-   These exercise the pure functions in `aws-emr-queries.js`,
-   `azure-hdinsight-queries.js`, `gcp-dataproc-queries.js`, and
-   `aliyun-emr-queries.js` against known inputs/outputs. If any fails,
+   These exercise the pure functions in each provider's `*-queries.js`
+   against known inputs/outputs. If any fails,
    something changed in that file in a way that breaks tested behavior —
    investigate before continuing rather than promoting a broken build. If
    you only touched one provider, it's fine to run only that provider's
-   verify script instead of all four.
+   verify script instead of all six.
 
    **Coverage boundary (important):** these scripts exercise only the pure
    `*-queries.js` functions — they do **not** render the `*-view.js` DOM
@@ -514,11 +671,19 @@ warning above will remind you to come back for it.
    doesn't use) ships green and blanks a panel at runtime. When a change
    touches a `*-view.js` file or a JSON field's *type*, don't rely on the
    verify scripts alone — open the built `index.html` in a browser and click
-   through that provider's four modes (`by release` / `by application` /
-   `by version` / `compare`) to confirm every panel renders. The GCP and
-   Aliyun verify scripts also assert a few real-JSON invariants (e.g.
-   `osImages` is a string, no un-stripped `installed` / `概述` suffixes) as a
-   backstop against the specific regressions fixed here.
+   through that provider's modes (`by release` / `by application` /
+   `by version` / `compare`, plus Oracle's 5th mode) to confirm
+   every panel renders — and cycle through every option of the release
+   dropdown, since a field missing on one release only throws for that one.
+   If no interactive browser is available, headless Chrome driven over the
+   DevTools Protocol (`--headless=new --remote-debugging-port=…`, Node 18+'s
+   global `fetch`/`WebSocket`, no npm dependency) can click every
+   `.provider-tab-btn` / `.sub-tab-btn`, collect `Runtime.exceptionThrown`
+   events and take screenshots. The GCP, Aliyun, Huawei and Oracle verify
+   scripts also assert real-JSON invariants (e.g. `osImages` is a string,
+   `odhVersions` / `lifecycleKeys` are arrays, no un-stripped `installed` /
+   `概述` / `（包含在…中）` / footnote suffixes) as a backstop against the
+   specific regressions fixed here.
 
 3. **Assemble and promote — this is the step that actually replaces the live
    page:**
@@ -575,8 +740,10 @@ warning above will remind you to come back for it.
 - **No JSON data source changed.** If none of
   `aws-emr-application-version-info.json`,
   `azure-hdinsight-application-version-info.json`,
-  `gcp-dataproc-application-version-info.json`, or
-  `aliyun-emr-application-version-info.json` was edited, there's nothing new
+  `gcp-dataproc-application-version-info.json`,
+  `aliyun-emr-application-version-info.json`,
+  `huawei-mrs-application-version-info.json`, or
+  `oracle-bds-application-version-info.json` was edited, there's nothing new
   to publish and this skill has no effect worth running.
 
 ## If something looks wrong after promotion

@@ -9,9 +9,11 @@ const PROVIDERS = [
   { source: 'azure-hdinsight-application-version-info.json', output: 'data/azure-hdinsight-data.js', dataKey: 'azure' },
   { source: 'gcp-dataproc-application-version-info.json', output: 'data/gcp-dataproc-data.js', dataKey: 'gcp' },
   { source: 'aliyun-emr-application-version-info.json', output: 'data/aliyun-emr-data.js', dataKey: 'aliyun' },
+  { source: 'huawei-mrs-application-version-info.json', output: 'data/huawei-mrs-data.js', dataKey: 'huawei' },
+  { source: 'oracle-bds-application-version-info.json', output: 'data/oracle-bds-data.js', dataKey: 'oracle' },
 ];
 
-// 可选：node scripts/build-data.js <dataKey> 只构建指定的单个云厂商(如 aws/azure/gcp/aliyun)。
+// 可选：node scripts/build-data.js <dataKey> 只构建指定的单个云厂商(如 aws/azure/gcp/aliyun/huawei/oracle)。
 // 不传参数时按原逻辑构建全部厂商。
 // 收集 data 里所有「未双语化」的描述性文本（applicationDescriptions、
 // standardSupportPolicy.note / .milestones），返回人类可读的条目名列表。

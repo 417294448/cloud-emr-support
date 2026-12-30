@@ -20,6 +20,8 @@ const awsDataJs = read('data/aws-emr-data.js');
 const azureDataJs = read('data/azure-hdinsight-data.js');
 const gcpDataJs = read('data/gcp-dataproc-data.js');
 const aliyunDataJs = read('data/aliyun-emr-data.js');
+const huaweiDataJs = read('data/huawei-mrs-data.js');
+const oracleDataJs = read('data/oracle-bds-data.js');
 const css = read('style.css');
 const domUtils = read('dom-utils.js');
 const awsQueries = read('aws-emr-queries.js');
@@ -30,6 +32,10 @@ const gcpQueries = read('gcp-dataproc-queries.js');
 const gcpView = read('gcp-dataproc-view.js');
 const aliyunQueries = read('aliyun-emr-queries.js');
 const aliyunView = read('aliyun-emr-view.js');
+const huaweiQueries = read('huawei-mrs-queries.js');
+const huaweiView = read('huawei-mrs-view.js');
+const oracleQueries = read('oracle-bds-queries.js');
+const oracleView = read('oracle-bds-view.js');
 const i18n = read('i18n.js');
 const app = read('app.js');
 const theme = read('theme.js');
@@ -69,6 +75,8 @@ const html = '<!DOCTYPE html>\n' +
 '  <script>\n' + azureDataJs + '\n  </script>\n' +
 '  <script>\n' + gcpDataJs + '\n  </script>\n' +
 '  <script>\n' + aliyunDataJs + '\n  </script>\n' +
+'  <script>\n' + huaweiDataJs + '\n  </script>\n' +
+'  <script>\n' + oracleDataJs + '\n  </script>\n' +
 '  <script>\n' + domUtils + '\n  </script>\n' +
 // i18n 必须在所有 *-view.js 之前加载：view 顶层有 `const t = window.I18n.t`，
 // 在各自的 IIFE 立即执行时就会对 window.I18n 求值，晚于此处加载会导致 view 脚本块执行失败。
@@ -81,6 +89,10 @@ const html = '<!DOCTYPE html>\n' +
 '  <script>\n' + gcpView + '\n  </script>\n' +
 '  <script>\n' + aliyunQueries + '\n  </script>\n' +
 '  <script>\n' + aliyunView + '\n  </script>\n' +
+'  <script>\n' + huaweiQueries + '\n  </script>\n' +
+'  <script>\n' + huaweiView + '\n  </script>\n' +
+'  <script>\n' + oracleQueries + '\n  </script>\n' +
+'  <script>\n' + oracleView + '\n  </script>\n' +
 '  <script>\n' + app + '\n  </script>\n' +
 '  <script>\n' + theme + '\n  </script>\n' +
 '</body>\n' +

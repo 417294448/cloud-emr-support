@@ -223,9 +223,17 @@ body {
   display: flex;
   gap: 2px;
   padding: 0 32px;
+  /* 厂商 tab 增多后窄屏放不下，横向滚动而不是挤压换行 */
+  overflow-x: auto;
+  scrollbar-width: thin;
   background: var(--bg-elevated);
   border-bottom: 1px solid var(--border);
   transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.provider-tab-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .sub-tab-bar {
@@ -8618,6 +8626,1448 @@ window.CLOUD_DATA.aliyun = {
 
   </script>
   <script>
+// 本文件由 scripts/build-data.js 自动生成，请勿手动编辑。
+// 数据源: huawei-mrs-application-version-info.json
+window.CLOUD_DATA = window.CLOUD_DATA || {};
+window.CLOUD_DATA.huawei = {
+  "dataAsOf": "2026-12-30",
+  "standardSupportPolicy": {
+    "source": "https://support.huaweicloud.com/intl/zh-cn/productdesc-mrs/mrs_08_0005.html",
+    "lifecycleSource": "https://support.huaweicloud.com/intl/zh-cn/bulletin-mrs/mrs_13_000014.html",
+    "note": {
+      "en": "MRS offers two cluster version types: Normal (a.b.c.d) and LTS (a.b.c-LTS.d). EOM falls 2 years after release, EOFS 1 year after EOM, and EOS 6 months after EOFS. LTS clusters support in-place upgrades across one major version; Normal clusters cannot be upgraded and must be migrated. Components cannot be upgraded individually. Versions not marked as open to all are in restricted use and must be enabled via a support ticket.",
+      "zh": "MRS 提供普通版（a.b.c.d）与 LTS 版（a.b.c-LTS.d）两种集群版本。EOM 为版本发布后 2 年，EOFS 为 EOM 后 1 年，EOS 为 EOFS 后 0.5 年。LTS 版集群支持跨一个大版本的原地升级；普通版集群不支持升级，需迁移至新版本。集群内各组件不支持单独升级。未标记为全网开放的版本处于受限使用阶段，需提交工单申请开通。"
+    },
+    "milestones": {
+      "EOM": {
+        "en": "End of Marketing — the version is no longer deployed; no new clusters can be created on it.",
+        "zh": "停止销售 — 停止该云服务版本的部署，现网中不再部署该版本。"
+      },
+      "EOFS": {
+        "en": "End of Full Support — ordinary bug fixes stop; only critical issues, security fixes and upgrades are handled.",
+        "zh": "停止全面支持 — 停止普通软件 BUG 修复，仅执行致命问题修复、安全类问题修复以及升级等操作。"
+      },
+      "EOS": {
+        "en": "End of Service — the version can no longer be used; running clusters must upgrade to a newer version.",
+        "zh": "停止服务 — 停止该云服务版本的使用，现网版本需要升级到新的云服务版本。"
+      }
+    }
+  },
+  "applicationDescriptions": {
+    "Alluxio": {
+      "en": "Alluxio, a data orchestration layer that caches data from remote storage close to compute engines to speed up access.",
+      "zh": "Alluxio，一个数据编排层，将远端存储中的数据缓存到靠近计算引擎的位置以加速访问。"
+    },
+    "ClickHouse": {
+      "en": "ClickHouse, a columnar OLAP database for fast real-time analytical queries.",
+      "zh": "ClickHouse，一个列式 OLAP 数据库，适用于快速的实时分析查询。"
+    },
+    "DBService": {
+      "en": "DBService, the internal high-availability relational database MRS uses to store metadata for Hive, Hue, Oozie and other components.",
+      "zh": "DBService，MRS 集群内部使用的高可用关系型数据库，用于存储 Hive、Hue、Oozie 等组件的元数据。"
+    },
+    "Doris": {
+      "en": "Apache Doris, an MPP-based real-time analytical database.",
+      "zh": "Apache Doris，一个基于 MPP 的实时分析型数据库。"
+    },
+    "Flink": {
+      "en": "Apache Flink, a distributed engine for stateful stream and batch data processing.",
+      "zh": "Apache Flink，一套用于有状态流式与批量数据处理的分布式引擎。"
+    },
+    "Flume": {
+      "en": "Apache Flume, a distributed system for collecting, aggregating, and moving large amounts of log data.",
+      "zh": "Apache Flume，一个用于采集、聚合和移动海量日志数据的分布式系统。"
+    },
+    "Guardian": {
+      "en": "Guardian, an MRS service that issues temporary credentials and fine-grained permission control for HDFS, Hive, Spark, HetuEngine and others to access OBS in storage-compute separation scenarios.",
+      "zh": "Guardian，存算分离场景下为 HDFS、Hive、Spark、Loader、HetuEngine 等服务提供访问 OBS 临时认证凭据及细粒度权限控制的服务。"
+    },
+    "HBase": {
+      "en": "Apache HBase, a distributed, column-oriented NoSQL database built on HDFS for real-time random read/write access.",
+      "zh": "Apache HBase，构建在 HDFS 之上的分布式列式 NoSQL 数据库，支持实时随机读写访问。"
+    },
+    "HDFS": {
+      "en": "The Hadoop Distributed File System (HDFS), the core distributed storage layer of the cluster.",
+      "zh": "Hadoop 分布式文件系统（HDFS），集群的核心分布式存储层。"
+    },
+    "HetuEngine": {
+      "en": "HetuEngine, Huawei's high-performance interactive SQL engine for cross-source and cross-domain federated queries.",
+      "zh": "HetuEngine，华为自研的高性能交互式 SQL 分析引擎，支持跨源、跨域的联邦查询。"
+    },
+    "Hive": {
+      "en": "Apache Hive, a data warehouse system providing SQL-like querying over large datasets stored in HDFS or object storage.",
+      "zh": "Apache Hive，一套数据仓库系统，可对存储在 HDFS 或对象存储中的大规模数据集进行类 SQL 查询。"
+    },
+    "Hudi": {
+      "en": "Apache Hudi (bundled with Spark in MRS), a transactional data lake framework supporting upserts, deletes and incremental processing.",
+      "zh": "Apache Hudi（在 MRS 中随 Spark 一同提供），一个事务型数据湖框架，支持更新插入（upsert）、删除与增量数据处理。"
+    },
+    "Hue": {
+      "en": "A web-based interface for browsing HDFS, running Hive queries, and managing workflows.",
+      "zh": "一个基于 Web 的界面，用于浏览 HDFS、运行 Hive 查询并管理工作流。"
+    },
+    "Impala": {
+      "en": "Apache Impala, an MPP SQL query engine for low-latency interactive analysis directly over HDFS/Hive data.",
+      "zh": "Apache Impala，一个 MPP SQL 查询引擎，可直接对 HDFS/Hive 数据进行低延迟交互式分析。"
+    },
+    "IoTDB": {
+      "en": "Apache IoTDB, a time-series database built for IoT data ingestion, storage and analysis.",
+      "zh": "Apache IoTDB，一个面向物联网场景的时序数据库，用于时序数据的写入、存储与分析。"
+    },
+    "JobGateway": {
+      "en": "JobGateway, a gateway service that provides REST APIs for submitting Spark, Flink, Hive and other big data jobs.",
+      "zh": "JobGateway，大数据作业提交网关组件，提供 REST API 方式提交 Spark、Flink、Hive 等作业的能力。"
+    },
+    "Kafka": {
+      "en": "Apache Kafka, a distributed event streaming platform for building real-time data pipelines and messaging systems.",
+      "zh": "Apache Kafka，一个分布式事件流平台，用于构建实时数据管道与消息系统。"
+    },
+    "KafkaManager": {
+      "en": "A web tool for managing and monitoring Kafka clusters.",
+      "zh": "一个用于管理和监控 Kafka 集群的 Web 工具。"
+    },
+    "KrbServer": {
+      "en": "KrbServer, the Kerberos KDC service MRS uses internally for cluster-wide security authentication.",
+      "zh": "KrbServer，MRS 集群内部的 Kerberos 认证服务（KDC），为各组件提供统一的安全认证。"
+    },
+    "Kudu": {
+      "en": "Apache Kudu, a columnar storage engine that supports fast analytics together with real-time updates.",
+      "zh": "Apache Kudu，一个列式存储引擎，在支持实时更新的同时兼顾快速分析。"
+    },
+    "LDMS": {
+      "en": "LDMS (LakeHouse Data Management Service), a management service that simplifies operating Hudi lakehouse tables through asynchronous table services, monitoring and alerting.",
+      "zh": "LDMS（LakeHouse Data Management Service），LakeHouse 生态中的管理服务，通过异步表服务、监控与告警简化 Hudi 湖仓表的管理与维护。"
+    },
+    "LdapServer": {
+      "en": "LdapServer, the LDAP directory service MRS uses internally to store users and groups for cluster authentication.",
+      "zh": "LdapServer，MRS 集群内部的 LDAP 目录服务，存储集群认证所需的用户与用户组信息。"
+    },
+    "Loader": {
+      "en": "Loader, an MRS data migration component based on Apache Sqoop for batch import/export between the cluster and relational databases or file systems.",
+      "zh": "Loader，基于开源 Sqoop 的 MRS 数据迁移组件，用于在大数据集群与关系型数据库、文件系统之间批量导入导出数据。"
+    },
+    "MRS Manager": {
+      "en": "MRS Manager (FusionInsight Manager), the unified O&M platform for installing, monitoring, configuring and alerting on MRS cluster services.",
+      "zh": "MRS Manager（FusionInsight Manager），MRS 集群统一运维管理平台，负责服务的安装、监控、配置与告警管理。"
+    },
+    "MapReduce": {
+      "en": "Hadoop MapReduce, the batch processing framework that runs on YARN.",
+      "zh": "Hadoop MapReduce，运行于 YARN 之上的批处理计算框架。"
+    },
+    "MemArtsCC": {
+      "en": "MemArtsCC, a compute-side distributed cache that accelerates access to OBS in storage-compute separation scenarios.",
+      "zh": "MemArtsCC，存算分离场景下的计算侧分布式缓存，用于加速对 OBS 的数据访问。"
+    },
+    "MemArtsStore": {
+      "en": "MemArtsStore, Huawei's highly available write-cache service, mainly used as a Remote Shuffle Service for big data applications.",
+      "zh": "MemArtsStore，华为自研的高可用写缓存服务，主要用作大数据应用的 Remote Shuffle Service。"
+    },
+    "Oozie": {
+      "en": "Apache Oozie, a workflow scheduler for coordinating and managing Hadoop jobs.",
+      "zh": "Apache Oozie，一个用于协调与管理 Hadoop 作业的工作流调度器。"
+    },
+    "OpenTSDB": {
+      "en": "OpenTSDB, a scalable time-series database built on HBase.",
+      "zh": "OpenTSDB，一个构建在 HBase 之上的可扩展时序数据库。"
+    },
+    "Phoenix": {
+      "en": "Apache Phoenix (bundled with HBase in MRS), a SQL query engine providing low-latency access to data stored in HBase.",
+      "zh": "Apache Phoenix（在 MRS 中随 HBase 一同提供），一个 SQL 查询引擎，为存储在 HBase 中的数据提供低延迟访问。"
+    },
+    "Presto": {
+      "en": "A distributed SQL query engine for fast interactive analytics across large datasets.",
+      "zh": "一个分布式 SQL 查询引擎，可对大规模数据集进行快速交互式分析。"
+    },
+    "Ranger": {
+      "en": "Apache Ranger, a centralized framework for managing data security, authorization, and auditing across the cluster.",
+      "zh": "Apache Ranger，一个集中式框架，用于管理集群的数据安全、授权与审计。"
+    },
+    "Spark / Spark2x": {
+      "en": "Apache Spark (named Spark2x in earlier MRS 3.x versions), a unified analytics engine for large-scale batch, streaming, SQL and machine learning workloads.",
+      "zh": "Apache Spark（早期 MRS 3.x 版本中服务名为 Spark2x），一套统一的分析引擎，支持大规模批处理、流处理、SQL 与机器学习。"
+    },
+    "Sqoop": {
+      "en": "Apache Sqoop, a tool for transferring bulk data between Hadoop and relational databases.",
+      "zh": "Apache Sqoop，一个用于在 Hadoop 与关系型数据库之间批量传输数据的工具。"
+    },
+    "Storm": {
+      "en": "Apache Storm, a distributed real-time stream processing system.",
+      "zh": "Apache Storm，一个分布式实时流处理系统。"
+    },
+    "Tez": {
+      "en": "Apache Tez, a data processing framework that provides a faster execution engine underneath Hive and Pig.",
+      "zh": "Apache Tez，一套数据处理框架，为 Hive 和 Pig 提供更快速的执行引擎。"
+    },
+    "YARN": {
+      "en": "Yet Another Resource Negotiator (YARN), the cluster resource management and job scheduling layer.",
+      "zh": "Yet Another Resource Negotiator（YARN），集群的资源管理与作业调度层。"
+    },
+    "ZooKeeper": {
+      "en": "Apache ZooKeeper, a distributed coordination service used for configuration, naming, and synchronization across cluster services.",
+      "zh": "Apache ZooKeeper，一个分布式协调服务，用于集群各服务间的配置、命名与同步。"
+    }
+  },
+  "releases": [
+    "MRS 3.6.0-LTS.x",
+    "MRS 3.5.0-LTS.x",
+    "MRS 3.3.1-LTS.x",
+    "MRS 3.3.0-LTS.x",
+    "MRS 3.2.0-LTS.x",
+    "MRS 3.1.5",
+    "MRS 3.1.2-LTS.x",
+    "MRS 3.1.0",
+    "MRS 3.0.5",
+    "MRS 1.9.x"
+  ],
+  "releaseInfo": {
+    "MRS 3.6.0-LTS.x": {
+      "catalog": "current",
+      "lifecycleKeys": [
+        "MRS 3.6.0-LTS",
+        "MRS 3.6.0-LTS.1"
+      ]
+    },
+    "MRS 3.5.0-LTS.x": {
+      "catalog": "current",
+      "lifecycleKeys": [
+        "MRS 3.5.0-LTS"
+      ]
+    },
+    "MRS 3.3.1-LTS.x": {
+      "catalog": "current",
+      "lifecycleKeys": [
+        "MRS 3.3.1-LTS"
+      ]
+    },
+    "MRS 3.3.0-LTS.x": {
+      "catalog": "current",
+      "lifecycleKeys": [
+        "MRS 3.3.0-LTS"
+      ]
+    },
+    "MRS 3.2.0-LTS.x": {
+      "catalog": "current",
+      "lifecycleKeys": [
+        "MRS 3.2.0-LTS"
+      ]
+    },
+    "MRS 3.1.5": {
+      "catalog": "offline",
+      "lifecycleKeys": [
+        "MRS 3.1.5"
+      ]
+    },
+    "MRS 3.1.2-LTS.x": {
+      "catalog": "offline",
+      "lifecycleKeys": [
+        "MRS 3.1.2-LTS"
+      ]
+    },
+    "MRS 3.1.0": {
+      "catalog": "offline",
+      "lifecycleKeys": [
+        "MRS 3.1.0"
+      ]
+    },
+    "MRS 3.0.5": {
+      "catalog": "offline",
+      "lifecycleKeys": [
+        "MRS 3.0.x"
+      ]
+    },
+    "MRS 1.9.x": {
+      "catalog": "offline",
+      "lifecycleKeys": [
+        "MRS 1.9.x"
+      ]
+    }
+  },
+  "applications": {
+    "ClickHouse": {
+      "MRS 3.6.0-LTS.x": "24.8.4.13",
+      "MRS 3.5.0-LTS.x": "23.3.2.37",
+      "MRS 3.3.1-LTS.x": "23.3.2.37",
+      "MRS 3.3.0-LTS.x": "23.3.2.37",
+      "MRS 3.2.0-LTS.x": "22.3.2.2",
+      "MRS 3.1.5": "21.3.4.25",
+      "MRS 3.1.2-LTS.x": "21.3.4.25",
+      "MRS 3.1.0": "21.3.4.25",
+      "MRS 3.0.5": "21.3.4.25",
+      "MRS 1.9.x": null
+    },
+    "Doris": {
+      "MRS 3.6.0-LTS.x": "2.1.7",
+      "MRS 3.5.0-LTS.x": "2.0.13",
+      "MRS 3.3.1-LTS.x": "2.0.5",
+      "MRS 3.3.0-LTS.x": "1.2.3",
+      "MRS 3.2.0-LTS.x": null,
+      "MRS 3.1.5": null,
+      "MRS 3.1.2-LTS.x": null,
+      "MRS 3.1.0": null,
+      "MRS 3.0.5": null,
+      "MRS 1.9.x": null
+    },
+    "DBService": {
+      "MRS 3.6.0-LTS.x": "2.7.0",
+      "MRS 3.5.0-LTS.x": "2.7.0",
+      "MRS 3.3.1-LTS.x": "2.7.0",
+      "MRS 3.3.0-LTS.x": "2.7.0",
+      "MRS 3.2.0-LTS.x": "2.7.0",
+      "MRS 3.1.5": "2.7.0",
+      "MRS 3.1.2-LTS.x": "2.7.0",
+      "MRS 3.1.0": "2.7.0",
+      "MRS 3.0.5": "2.7.0",
+      "MRS 1.9.x": "1.0.0"
+    },
+    "Flink": {
+      "MRS 3.6.0-LTS.x": "1.20.0",
+      "MRS 3.5.0-LTS.x": "1.17.1",
+      "MRS 3.3.1-LTS.x": "1.17.1",
+      "MRS 3.3.0-LTS.x": "1.15.0",
+      "MRS 3.2.0-LTS.x": "1.15.0",
+      "MRS 3.1.5": "1.12.2",
+      "MRS 3.1.2-LTS.x": "1.12.2",
+      "MRS 3.1.0": "1.12.0",
+      "MRS 3.0.5": "1.10.0",
+      "MRS 1.9.x": "1.7.0"
+    },
+    "Flume": {
+      "MRS 3.6.0-LTS.x": "1.11.0",
+      "MRS 3.5.0-LTS.x": "1.11.0",
+      "MRS 3.3.1-LTS.x": "1.11.0",
+      "MRS 3.3.0-LTS.x": "1.11.0",
+      "MRS 3.2.0-LTS.x": "1.9.0",
+      "MRS 3.1.5": "1.9.0",
+      "MRS 3.1.2-LTS.x": "1.9.0",
+      "MRS 3.1.0": "1.9.0",
+      "MRS 3.0.5": "1.9.0",
+      "MRS 1.9.x": "1.6.0"
+    },
+    "Guardian": {
+      "MRS 3.6.0-LTS.x": "0.1.0",
+      "MRS 3.5.0-LTS.x": "0.1.0",
+      "MRS 3.3.1-LTS.x": "0.1.0",
+      "MRS 3.3.0-LTS.x": "0.1.0",
+      "MRS 3.2.0-LTS.x": null,
+      "MRS 3.1.5": null,
+      "MRS 3.1.2-LTS.x": null,
+      "MRS 3.1.0": null,
+      "MRS 3.0.5": null,
+      "MRS 1.9.x": null
+    },
+    "HBase": {
+      "MRS 3.6.0-LTS.x": "2.6.1",
+      "MRS 3.5.0-LTS.x": "2.4.14",
+      "MRS 3.3.1-LTS.x": "2.4.14",
+      "MRS 3.3.0-LTS.x": "2.4.14",
+      "MRS 3.2.0-LTS.x": "2.2.3",
+      "MRS 3.1.5": "2.2.3",
+      "MRS 3.1.2-LTS.x": "2.2.3",
+      "MRS 3.1.0": "2.2.3",
+      "MRS 3.0.5": "2.2.3",
+      "MRS 1.9.x": "1.3.1"
+    },
+    "HDFS": {
+      "MRS 3.6.0-LTS.x": "3.3.1",
+      "MRS 3.5.0-LTS.x": "3.3.1",
+      "MRS 3.3.1-LTS.x": "3.3.1",
+      "MRS 3.3.0-LTS.x": "3.3.1",
+      "MRS 3.2.0-LTS.x": "3.3.1",
+      "MRS 3.1.5": "3.1.1",
+      "MRS 3.1.2-LTS.x": "3.1.1",
+      "MRS 3.1.0": "3.1.1",
+      "MRS 3.0.5": "3.1.1",
+      "MRS 1.9.x": "2.8.3"
+    },
+    "HetuEngine": {
+      "MRS 3.6.0-LTS.x": "2.2.0",
+      "MRS 3.5.0-LTS.x": "2.1.0",
+      "MRS 3.3.1-LTS.x": "2.0.0",
+      "MRS 3.3.0-LTS.x": "2.0.0",
+      "MRS 3.2.0-LTS.x": "1.2.0",
+      "MRS 3.1.5": null,
+      "MRS 3.1.2-LTS.x": "1.2.0",
+      "MRS 3.1.0": null,
+      "MRS 3.0.5": "0.1.0",
+      "MRS 1.9.x": null
+    },
+    "Hive": {
+      "MRS 3.6.0-LTS.x": "3.1.0",
+      "MRS 3.5.0-LTS.x": "3.1.0",
+      "MRS 3.3.1-LTS.x": "3.1.0",
+      "MRS 3.3.0-LTS.x": "3.1.0",
+      "MRS 3.2.0-LTS.x": "3.1.0",
+      "MRS 3.1.5": "3.1.0",
+      "MRS 3.1.2-LTS.x": "3.1.0",
+      "MRS 3.1.0": "3.1.0",
+      "MRS 3.0.5": "3.1.0",
+      "MRS 1.9.x": "2.3.3"
+    },
+    "Hudi": {
+      "MRS 3.6.0-LTS.x": "0.15.0",
+      "MRS 3.5.0-LTS.x": "0.15.0",
+      "MRS 3.3.1-LTS.x": "0.11.0",
+      "MRS 3.3.0-LTS.x": "0.11.0",
+      "MRS 3.2.0-LTS.x": "0.11.0",
+      "MRS 3.1.5": null,
+      "MRS 3.1.2-LTS.x": null,
+      "MRS 3.1.0": null,
+      "MRS 3.0.5": null,
+      "MRS 1.9.x": null
+    },
+    "Impala": {
+      "MRS 3.6.0-LTS.x": "4.3.0",
+      "MRS 3.5.0-LTS.x": "4.3.0",
+      "MRS 3.3.1-LTS.x": "4.3.0",
+      "MRS 3.3.0-LTS.x": null,
+      "MRS 3.2.0-LTS.x": null,
+      "MRS 3.1.5": "3.4.0",
+      "MRS 3.1.2-LTS.x": null,
+      "MRS 3.1.0": "3.4.0",
+      "MRS 3.0.5": "3.4.0",
+      "MRS 1.9.x": null
+    },
+    "IoTDB": {
+      "MRS 3.6.0-LTS.x": null,
+      "MRS 3.5.0-LTS.x": null,
+      "MRS 3.3.1-LTS.x": null,
+      "MRS 3.3.0-LTS.x": null,
+      "MRS 3.2.0-LTS.x": "0.14.0",
+      "MRS 3.1.5": null,
+      "MRS 3.1.2-LTS.x": null,
+      "MRS 3.1.0": null,
+      "MRS 3.0.5": null,
+      "MRS 1.9.x": null
+    },
+    "JobGateway": {
+      "MRS 3.6.0-LTS.x": "1.0.0",
+      "MRS 3.5.0-LTS.x": "1.0.0",
+      "MRS 3.3.1-LTS.x": "1.0.0",
+      "MRS 3.3.0-LTS.x": "1.0.0",
+      "MRS 3.2.0-LTS.x": null,
+      "MRS 3.1.5": null,
+      "MRS 3.1.2-LTS.x": null,
+      "MRS 3.1.0": null,
+      "MRS 3.0.5": null,
+      "MRS 1.9.x": null
+    },
+    "Kafka": {
+      "MRS 3.6.0-LTS.x": "2.12-3.6.1",
+      "MRS 3.5.0-LTS.x": "2.12-3.6.1",
+      "MRS 3.3.1-LTS.x": "2.12-3.6.1",
+      "MRS 3.3.0-LTS.x": "2.12-2.8.1",
+      "MRS 3.2.0-LTS.x": "2.11-2.4.0",
+      "MRS 3.1.5": "2.11-2.4.0",
+      "MRS 3.1.2-LTS.x": "2.11-2.4.0",
+      "MRS 3.1.0": "2.11-2.4.0",
+      "MRS 3.0.5": "2.11-2.4.0",
+      "MRS 1.9.x": "1.1.0"
+    },
+    "KrbServer": {
+      "MRS 3.6.0-LTS.x": "1.21",
+      "MRS 3.5.0-LTS.x": "1.20",
+      "MRS 3.3.1-LTS.x": "1.20",
+      "MRS 3.3.0-LTS.x": "1.20",
+      "MRS 3.2.0-LTS.x": "1.18",
+      "MRS 3.1.5": "1.18",
+      "MRS 3.1.2-LTS.x": "1.18",
+      "MRS 3.1.0": "1.17",
+      "MRS 3.0.5": "1.17",
+      "MRS 1.9.x": "1.15.2"
+    },
+    "Kudu": {
+      "MRS 3.6.0-LTS.x": "1.17.0",
+      "MRS 3.5.0-LTS.x": "1.17.0",
+      "MRS 3.3.1-LTS.x": "1.17.0",
+      "MRS 3.3.0-LTS.x": null,
+      "MRS 3.2.0-LTS.x": null,
+      "MRS 3.1.5": "1.12.1",
+      "MRS 3.1.2-LTS.x": null,
+      "MRS 3.1.0": "1.12.1",
+      "MRS 3.0.5": "1.12.1",
+      "MRS 1.9.x": null
+    },
+    "LdapServer": {
+      "MRS 3.6.0-LTS.x": "2.7.0",
+      "MRS 3.5.0-LTS.x": "2.7.0",
+      "MRS 3.3.1-LTS.x": "2.7.0",
+      "MRS 3.3.0-LTS.x": "2.7.0",
+      "MRS 3.2.0-LTS.x": "2.7.0",
+      "MRS 3.1.5": "2.7.0",
+      "MRS 3.1.2-LTS.x": "2.7.0",
+      "MRS 3.1.0": "2.7.0",
+      "MRS 3.0.5": "2.7.0",
+      "MRS 1.9.x": "1.0.0"
+    },
+    "LDMS": {
+      "MRS 3.6.0-LTS.x": "1.0.0",
+      "MRS 3.5.0-LTS.x": null,
+      "MRS 3.3.1-LTS.x": null,
+      "MRS 3.3.0-LTS.x": null,
+      "MRS 3.2.0-LTS.x": null,
+      "MRS 3.1.5": null,
+      "MRS 3.1.2-LTS.x": null,
+      "MRS 3.1.0": null,
+      "MRS 3.0.5": null,
+      "MRS 1.9.x": null
+    },
+    "Loader": {
+      "MRS 3.6.0-LTS.x": null,
+      "MRS 3.5.0-LTS.x": null,
+      "MRS 3.3.1-LTS.x": null,
+      "MRS 3.3.0-LTS.x": "1.99.3",
+      "MRS 3.2.0-LTS.x": "1.99.3",
+      "MRS 3.1.5": null,
+      "MRS 3.1.2-LTS.x": "1.99.3",
+      "MRS 3.1.0": null,
+      "MRS 3.0.5": "1.99.3",
+      "MRS 1.9.x": "2.0.0"
+    },
+    "MapReduce": {
+      "MRS 3.6.0-LTS.x": "3.3.1",
+      "MRS 3.5.0-LTS.x": "3.3.1",
+      "MRS 3.3.1-LTS.x": "3.3.1",
+      "MRS 3.3.0-LTS.x": "3.3.1",
+      "MRS 3.2.0-LTS.x": "3.3.1",
+      "MRS 3.1.5": "3.1.1",
+      "MRS 3.1.2-LTS.x": "3.1.1",
+      "MRS 3.1.0": "3.1.1",
+      "MRS 3.0.5": "3.1.1",
+      "MRS 1.9.x": "2.8.3"
+    },
+    "MemArtsCC": {
+      "MRS 3.6.0-LTS.x": "3.22",
+      "MRS 3.5.0-LTS.x": "3.22",
+      "MRS 3.3.1-LTS.x": "3.22",
+      "MRS 3.3.0-LTS.x": null,
+      "MRS 3.2.0-LTS.x": null,
+      "MRS 3.1.5": null,
+      "MRS 3.1.2-LTS.x": null,
+      "MRS 3.1.0": null,
+      "MRS 3.0.5": null,
+      "MRS 1.9.x": null
+    },
+    "MemArtsStore": {
+      "MRS 3.6.0-LTS.x": "25.1",
+      "MRS 3.5.0-LTS.x": null,
+      "MRS 3.3.1-LTS.x": null,
+      "MRS 3.3.0-LTS.x": null,
+      "MRS 3.2.0-LTS.x": null,
+      "MRS 3.1.5": null,
+      "MRS 3.1.2-LTS.x": null,
+      "MRS 3.1.0": null,
+      "MRS 3.0.5": null,
+      "MRS 1.9.x": null
+    },
+    "Oozie": {
+      "MRS 3.6.0-LTS.x": "5.1.0",
+      "MRS 3.5.0-LTS.x": "5.1.0",
+      "MRS 3.3.1-LTS.x": "5.1.0",
+      "MRS 3.3.0-LTS.x": "5.1.0",
+      "MRS 3.2.0-LTS.x": "5.1.0",
+      "MRS 3.1.5": "5.1.0",
+      "MRS 3.1.2-LTS.x": "5.1.0",
+      "MRS 3.1.0": "5.1.0",
+      "MRS 3.0.5": "5.1.0",
+      "MRS 1.9.x": null
+    },
+    "Presto": {
+      "MRS 3.6.0-LTS.x": null,
+      "MRS 3.5.0-LTS.x": null,
+      "MRS 3.3.1-LTS.x": null,
+      "MRS 3.3.0-LTS.x": null,
+      "MRS 3.2.0-LTS.x": null,
+      "MRS 3.1.5": "333",
+      "MRS 3.1.2-LTS.x": null,
+      "MRS 3.1.0": "333",
+      "MRS 3.0.5": "333",
+      "MRS 1.9.x": "0.216"
+    },
+    "Phoenix": {
+      "MRS 3.6.0-LTS.x": "5.2.1",
+      "MRS 3.5.0-LTS.x": "5.1.2",
+      "MRS 3.3.1-LTS.x": "5.1.2",
+      "MRS 3.3.0-LTS.x": "5.1.2",
+      "MRS 3.2.0-LTS.x": "5.0.0",
+      "MRS 3.1.5": "5.0.0",
+      "MRS 3.1.2-LTS.x": "5.0.0",
+      "MRS 3.1.0": "5.0.0",
+      "MRS 3.0.5": "5.0.0",
+      "MRS 1.9.x": null
+    },
+    "Ranger": {
+      "MRS 3.6.0-LTS.x": "2.3.0",
+      "MRS 3.5.0-LTS.x": "2.3.0",
+      "MRS 3.3.1-LTS.x": "2.3.0",
+      "MRS 3.3.0-LTS.x": "2.3.0",
+      "MRS 3.2.0-LTS.x": "2.0.0",
+      "MRS 3.1.5": "2.0.0",
+      "MRS 3.1.2-LTS.x": "2.0.0",
+      "MRS 3.1.0": "2.0.0",
+      "MRS 3.0.5": "2.0.0",
+      "MRS 1.9.x": "1.0.1"
+    },
+    "Spark / Spark2x": {
+      "MRS 3.6.0-LTS.x": "3.5.6",
+      "MRS 3.5.0-LTS.x": "3.3.1",
+      "MRS 3.3.1-LTS.x": "3.3.1",
+      "MRS 3.3.0-LTS.x": "3.3.1",
+      "MRS 3.2.0-LTS.x": "3.1.1",
+      "MRS 3.1.5": "3.1.1",
+      "MRS 3.1.2-LTS.x": "3.1.1",
+      "MRS 3.1.0": "2.4.5",
+      "MRS 3.0.5": "2.4.5",
+      "MRS 1.9.x": "2.2.2"
+    },
+    "Sqoop": {
+      "MRS 3.6.0-LTS.x": "1.4.7",
+      "MRS 3.5.0-LTS.x": "1.4.7",
+      "MRS 3.3.1-LTS.x": "1.4.7",
+      "MRS 3.3.0-LTS.x": null,
+      "MRS 3.2.0-LTS.x": null,
+      "MRS 3.1.5": null,
+      "MRS 3.1.2-LTS.x": null,
+      "MRS 3.1.0": null,
+      "MRS 3.0.5": null,
+      "MRS 1.9.x": null
+    },
+    "Tez": {
+      "MRS 3.6.0-LTS.x": "0.10.2",
+      "MRS 3.5.0-LTS.x": "0.10.2",
+      "MRS 3.3.1-LTS.x": "0.10.2",
+      "MRS 3.3.0-LTS.x": "0.10.2",
+      "MRS 3.2.0-LTS.x": "0.9.2",
+      "MRS 3.1.5": "0.9.2",
+      "MRS 3.1.2-LTS.x": "0.9.2",
+      "MRS 3.1.0": "0.9.2",
+      "MRS 3.0.5": "0.9.2",
+      "MRS 1.9.x": "0.9.1"
+    },
+    "YARN": {
+      "MRS 3.6.0-LTS.x": "3.3.1",
+      "MRS 3.5.0-LTS.x": "3.3.1",
+      "MRS 3.3.1-LTS.x": "3.3.1",
+      "MRS 3.3.0-LTS.x": "3.3.1",
+      "MRS 3.2.0-LTS.x": "3.3.1",
+      "MRS 3.1.5": "3.1.1",
+      "MRS 3.1.2-LTS.x": "3.1.1",
+      "MRS 3.1.0": "3.1.1",
+      "MRS 3.0.5": "3.1.1",
+      "MRS 1.9.x": "2.8.3"
+    },
+    "ZooKeeper": {
+      "MRS 3.6.0-LTS.x": "3.8.1",
+      "MRS 3.5.0-LTS.x": "3.8.1",
+      "MRS 3.3.1-LTS.x": "3.8.1",
+      "MRS 3.3.0-LTS.x": "3.8.1",
+      "MRS 3.2.0-LTS.x": "3.6.3",
+      "MRS 3.1.5": "3.6.3",
+      "MRS 3.1.2-LTS.x": "3.6.3",
+      "MRS 3.1.0": "3.5.6",
+      "MRS 3.0.5": "3.5.6",
+      "MRS 1.9.x": "3.5.1"
+    },
+    "MRS Manager": {
+      "MRS 3.6.0-LTS.x": "8.6.0.x",
+      "MRS 3.5.0-LTS.x": "8.5.0.x",
+      "MRS 3.3.1-LTS.x": "8.3.1.x",
+      "MRS 3.3.0-LTS.x": "8.3.0.x",
+      "MRS 3.2.0-LTS.x": "8.2.0.x",
+      "MRS 3.1.5": "8.1.2",
+      "MRS 3.1.2-LTS.x": "8.1.2.x",
+      "MRS 3.1.0": "8.1.0",
+      "MRS 3.0.5": "8.0.2.x",
+      "MRS 1.9.x": "1.9.2"
+    },
+    "Alluxio": {
+      "MRS 3.6.0-LTS.x": null,
+      "MRS 3.5.0-LTS.x": null,
+      "MRS 3.3.1-LTS.x": null,
+      "MRS 3.3.0-LTS.x": null,
+      "MRS 3.2.0-LTS.x": null,
+      "MRS 3.1.5": null,
+      "MRS 3.1.2-LTS.x": null,
+      "MRS 3.1.0": null,
+      "MRS 3.0.5": "2.3.0",
+      "MRS 1.9.x": null
+    },
+    "Hue": {
+      "MRS 3.6.0-LTS.x": null,
+      "MRS 3.5.0-LTS.x": null,
+      "MRS 3.3.1-LTS.x": null,
+      "MRS 3.3.0-LTS.x": null,
+      "MRS 3.2.0-LTS.x": null,
+      "MRS 3.1.5": "4.7.0",
+      "MRS 3.1.2-LTS.x": "4.7.0",
+      "MRS 3.1.0": "4.7.0",
+      "MRS 3.0.5": "4.7.0",
+      "MRS 1.9.x": "3.11.0"
+    },
+    "KafkaManager": {
+      "MRS 3.6.0-LTS.x": null,
+      "MRS 3.5.0-LTS.x": null,
+      "MRS 3.3.1-LTS.x": null,
+      "MRS 3.3.0-LTS.x": null,
+      "MRS 3.2.0-LTS.x": null,
+      "MRS 3.1.5": null,
+      "MRS 3.1.2-LTS.x": null,
+      "MRS 3.1.0": null,
+      "MRS 3.0.5": null,
+      "MRS 1.9.x": "1.3.3.1"
+    },
+    "OpenTSDB": {
+      "MRS 3.6.0-LTS.x": null,
+      "MRS 3.5.0-LTS.x": null,
+      "MRS 3.3.1-LTS.x": null,
+      "MRS 3.3.0-LTS.x": null,
+      "MRS 3.2.0-LTS.x": null,
+      "MRS 3.1.5": null,
+      "MRS 3.1.2-LTS.x": null,
+      "MRS 3.1.0": null,
+      "MRS 3.0.5": null,
+      "MRS 1.9.x": "2.3.0"
+    },
+    "Storm": {
+      "MRS 3.6.0-LTS.x": null,
+      "MRS 3.5.0-LTS.x": null,
+      "MRS 3.3.1-LTS.x": null,
+      "MRS 3.3.0-LTS.x": null,
+      "MRS 3.2.0-LTS.x": null,
+      "MRS 3.1.5": null,
+      "MRS 3.1.2-LTS.x": null,
+      "MRS 3.1.0": null,
+      "MRS 3.0.5": "1.2.1",
+      "MRS 1.9.x": "1.2.1"
+    }
+  },
+  "lifecycle": [
+    {
+      "version": "MRS 1.3.x",
+      "track": "Normal",
+      "status": "EOS",
+      "releaseDate": "2017-03-30",
+      "eom": "2019-03-30",
+      "eofs": "2020-03-30",
+      "eos": "2020-09-30",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 1.5.x",
+      "track": "Normal",
+      "status": "EOS",
+      "releaseDate": "2017-09-30",
+      "eom": "2019-09-30",
+      "eofs": "2020-09-30",
+      "eos": "2021-03-30",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 1.6.x",
+      "track": "Normal",
+      "status": "EOS",
+      "releaseDate": "2019-06-21",
+      "eom": "2021-06-21",
+      "eofs": "2022-06-21",
+      "eos": "2022-12-30",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 1.7.x",
+      "track": "Normal",
+      "status": "EOS",
+      "releaseDate": "2019-12-22",
+      "eom": "2021-12-22",
+      "eofs": "2022-12-22",
+      "eos": "2023-06-22",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 1.8.x",
+      "track": "Normal",
+      "status": "EOS",
+      "releaseDate": "2019-11-21",
+      "eom": "2021-11-21",
+      "eofs": "2022-11-21",
+      "eos": "2023-05-21",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 1.9.x",
+      "track": "Normal",
+      "status": "EOS",
+      "releaseDate": "2020-03-08",
+      "eom": "2022-03-08",
+      "eofs": "2023-03-08",
+      "eos": "2023-09-08",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 2.0.x",
+      "track": "Normal",
+      "status": "EOS",
+      "releaseDate": "2019-10-11",
+      "eom": "2021-10-11",
+      "eofs": "2022-10-11",
+      "eos": "2023-04-11",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 2.1.x",
+      "track": "Normal",
+      "status": "EOS",
+      "releaseDate": "2019-11-13",
+      "eom": "2021-11-13",
+      "eofs": "2022-11-13",
+      "eos": "2023-05-13",
+      "openToAll": false
+    },
+    {
+      "version": "FusionInsight 6.5.1",
+      "track": "Normal",
+      "status": "EOS",
+      "releaseDate": "2020-06-30",
+      "eom": "2022-06-30",
+      "eofs": "2023-06-30",
+      "eos": "2023-12-30",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 3.0.x",
+      "track": "Normal",
+      "status": "EOS",
+      "releaseDate": "2020-09-28",
+      "eom": "2022-09-28",
+      "eofs": "2023-09-28",
+      "eos": "2024-03-28",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 3.1.0",
+      "track": "Normal",
+      "status": "EOS",
+      "releaseDate": "2021-05-09",
+      "eom": "2023-05-09",
+      "eofs": "2024-05-09",
+      "eos": "2024-11-09",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 3.1.1",
+      "track": "Normal",
+      "status": "EOS",
+      "releaseDate": "2021-06-28",
+      "eom": "2023-06-28",
+      "eofs": "2024-06-28",
+      "eos": "2024-12-28",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 3.1.2",
+      "track": "Normal",
+      "status": "EOS",
+      "releaseDate": "2022-01-27",
+      "eom": "2024-01-27",
+      "eofs": "2025-01-27",
+      "eos": "2025-07-27",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 3.1.5",
+      "track": "Normal",
+      "status": "EOS",
+      "releaseDate": "2023-03-28",
+      "eom": "2025-03-28",
+      "eofs": "2026-03-28",
+      "eos": "2026-09-28",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 3.1.0-LTS",
+      "track": "LTS",
+      "status": "EOS",
+      "releaseDate": "2021-03-26",
+      "eom": "2023-03-26",
+      "eofs": "2024-03-26",
+      "eos": "2024-09-26",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 3.1.1-LTS",
+      "track": "LTS",
+      "status": "EOS",
+      "releaseDate": "2021-06-28",
+      "eom": "2023-06-28",
+      "eofs": "2024-06-28",
+      "eos": "2024-12-28",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 3.1.2-LTS",
+      "track": "LTS",
+      "status": "EOS",
+      "releaseDate": "2022-06-02",
+      "eom": "2024-06-02",
+      "eofs": "2025-06-02",
+      "eos": "2025-12-02",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 3.1.3-LTS",
+      "track": "LTS",
+      "status": "EOS",
+      "releaseDate": "2023-05-12",
+      "eom": "2025-05-12",
+      "eofs": "2026-05-12",
+      "eos": "2026-11-12",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 3.2.0-LTS",
+      "track": "LTS",
+      "status": "EOS",
+      "releaseDate": "2023-04-27",
+      "eom": "2025-04-27",
+      "eofs": "2026-04-27",
+      "eos": "2026-10-27",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 3.3.0-LTS",
+      "track": "LTS",
+      "status": "EOFS",
+      "releaseDate": "2023-10-13",
+      "eom": "2025-10-13",
+      "eofs": "2026-10-13",
+      "eos": "2027-04-13",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 3.3.1-LTS",
+      "track": "LTS",
+      "status": "EOM",
+      "releaseDate": "2024-04-30",
+      "eom": "2026-04-30",
+      "eofs": "2027-04-30",
+      "eos": "2027-10-30",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 3.5.0-LTS",
+      "track": "LTS",
+      "status": "EOM",
+      "releaseDate": "2024-10-30",
+      "eom": "2026-10-30",
+      "eofs": "2027-10-30",
+      "eos": "2028-04-30",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 3.6.0-LTS",
+      "track": "LTS",
+      "status": "Released",
+      "releaseDate": "2025-10-30",
+      "eom": "2027-10-30",
+      "eofs": "2028-10-30",
+      "eos": "2029-04-30",
+      "openToAll": false
+    },
+    {
+      "version": "MRS 3.6.0-LTS.1",
+      "track": "LTS",
+      "status": "Released",
+      "releaseDate": "2026-05-30",
+      "eom": "2028-05-30",
+      "eofs": "2029-05-30",
+      "eos": "2029-11-30",
+      "openToAll": true
+    }
+  ]
+};
+
+  </script>
+  <script>
+// 本文件由 scripts/build-data.js 自动生成，请勿手动编辑。
+// 数据源: oracle-bds-application-version-info.json
+window.CLOUD_DATA = window.CLOUD_DATA || {};
+window.CLOUD_DATA.oracle = {
+  "dataAsOf": "2026-12-30",
+  "standardSupportPolicy": {
+    "source": "https://docs.oracle.com/en-us/iaas/Content/bigdata/overview.htm",
+    "note": {
+      "en": "Big Data Service ships software updates on a quarterly cadence (ODH component updates, CVE fixes, OS updates). A cluster is supported only while its BDS version is the latest release (N) or one of the two releases before it (N-1, N-2); Oracle publishes no fixed calendar end-of-support dates. Components are delivered as part of Oracle Distribution including Apache Hadoop (ODH).",
+      "zh": "Big Data Service 按季度发布软件更新（ODH 组件更新、CVE 修复、OS 更新）。仅当集群的 BDS 版本为最新版本（N）或其之前的两个版本（N-1、N-2）时才获得支持；Oracle 不公布固定的支持截止日期。组件以 Oracle Distribution including Apache Hadoop（ODH）的形式交付。"
+    }
+  },
+  "applicationDescriptions": {
+    "Apache Ambari": {
+      "en": "Apache Ambari, a web-based platform for provisioning, managing, and monitoring the cluster's Hadoop services.",
+      "zh": "Apache Ambari，一个基于 Web 的平台，用于 provisioning、管理和监控集群的 Hadoop 服务。"
+    },
+    "Apache Flink": {
+      "en": "Apache Flink, a distributed engine for stateful stream and batch processing.",
+      "zh": "Apache Flink，一套用于有状态流式与批量数据处理的分布式引擎。"
+    },
+    "Apache Flume": {
+      "en": "Apache Flume, a distributed system for collecting, aggregating, and moving large amounts of log data.",
+      "zh": "Apache Flume，一个用于采集、聚合和移动海量日志数据的分布式系统。"
+    },
+    "Apache HBase": {
+      "en": "Apache HBase, a distributed, column-oriented NoSQL database built on HDFS for real-time random read/write access.",
+      "zh": "Apache HBase，构建在 HDFS 之上的分布式列式 NoSQL 数据库，支持实时随机读写访问。"
+    },
+    "Apache Hadoop (HDFS, YARN, MR)": {
+      "en": "Apache Hadoop, the core distributed storage (HDFS), resource management (YARN) and batch processing (MapReduce) framework.",
+      "zh": "Apache Hadoop，核心的分布式存储（HDFS）、资源管理（YARN）与批处理（MapReduce）框架。"
+    },
+    "Apache Hive": {
+      "en": "Apache Hive, a data warehouse system providing SQL-like querying over large datasets stored in HDFS or object storage.",
+      "zh": "Apache Hive，一套数据仓库系统，可对存储在 HDFS 或对象存储中的大规模数据集进行类 SQL 查询。"
+    },
+    "Apache Hue": {
+      "en": "A web-based interface for browsing HDFS, running Hive queries, and managing workflows.",
+      "zh": "一个基于 Web 的界面，用于浏览 HDFS、运行 Hive 查询并管理工作流。"
+    },
+    "Apache JupyterHub": {
+      "en": "A multi-user server that spawns and manages an individual Jupyter notebook server for each user.",
+      "zh": "一个多用户服务器，可为每位用户派生并管理独立的 Jupyter 笔记本服务。"
+    },
+    "Apache Kafka": {
+      "en": "Apache Kafka, a distributed event streaming platform for building real-time data pipelines and messaging systems.",
+      "zh": "Apache Kafka，一个分布式事件流平台，用于构建实时数据管道与消息系统。"
+    },
+    "Apache Livy": {
+      "en": "Apache Livy, a REST interface for submitting and managing Spark jobs from remote applications.",
+      "zh": "Apache Livy，一个 REST 接口，供远端应用提交与管理 Spark 作业。"
+    },
+    "Apache Oozie": {
+      "en": "Apache Oozie, a workflow scheduler for coordinating and managing Hadoop jobs.",
+      "zh": "Apache Oozie，一个用于协调与管理 Hadoop 作业的工作流调度器。"
+    },
+    "Apache Parquet MR": {
+      "en": "Apache Parquet MR, the Java implementation of the Parquet columnar file format used by MapReduce, Hive and Spark.",
+      "zh": "Apache Parquet MR，Parquet 列式文件格式的 Java 实现，供 MapReduce、Hive、Spark 等读写 Parquet 文件。"
+    },
+    "Apache Ranger": {
+      "en": "Apache Ranger, a centralized framework for managing data security, authorization, and auditing across the cluster.",
+      "zh": "Apache Ranger，一个集中式框架，用于管理集群的数据安全、授权与审计。"
+    },
+    "Apache Spark": {
+      "en": "Apache Spark, a unified analytics engine for large-scale batch processing, streaming, SQL, and machine learning.",
+      "zh": "Apache Spark，一套统一的分析引擎，支持大规模批处理、流处理、SQL 与机器学习。"
+    },
+    "Apache Sqoop": {
+      "en": "Apache Sqoop, a tool for transferring bulk data between Hadoop and relational databases.",
+      "zh": "Apache Sqoop，一个用于在 Hadoop 与关系型数据库之间批量传输数据的工具。"
+    },
+    "Apache Tez": {
+      "en": "Apache Tez, a data processing framework that provides a faster execution engine underneath Hive and Pig.",
+      "zh": "Apache Tez，一套数据处理框架，为 Hive 和 Pig 提供更快速的执行引擎。"
+    },
+    "Apache ZooKeeper": {
+      "en": "Apache ZooKeeper, a distributed coordination service used for configuration, naming, and synchronization across cluster services.",
+      "zh": "Apache ZooKeeper，一个分布式协调服务，用于集群各服务间的配置、命名与同步。"
+    },
+    "Default Java runtime": {
+      "en": "The default Java runtime that ODH components run on.",
+      "zh": "ODH 各组件默认使用的 Java 运行时。"
+    },
+    "HDFS Connector": {
+      "en": "The OCI HDFS Connector, letting Hadoop and Spark read and write OCI Object Storage as a Hadoop-compatible filesystem.",
+      "zh": "OCI HDFS Connector，使 Hadoop 和 Spark 能将 OCI 对象存储当作 Hadoop 兼容文件系统进行读写。"
+    },
+    "InfrSolr": {
+      "en": "Ambari Infra Solr, the embedded Solr instance that stores and indexes Apache Ranger audit logs.",
+      "zh": "Ambari Infra Solr，内置的 Solr 实例，用于存储并索引 Apache Ranger 审计日志。"
+    },
+    "Kerberos": {
+      "en": "MIT Kerberos, providing network authentication for secure (Kerberized) clusters.",
+      "zh": "MIT Kerberos，为安全（启用 Kerberos 的）集群提供网络身份认证。"
+    },
+    "ODH Utilities": {
+      "en": "ODH Utilities, Oracle's helper tools and libraries bundled with ODH for cluster operations.",
+      "zh": "ODH Utilities，随 ODH 一同提供的 Oracle 辅助工具与库，用于集群运维。"
+    },
+    "ORAAH": {
+      "en": "Oracle R Advanced Analytics for Hadoop (ORAAH), an R interface for running parallel analytics and machine learning on Hadoop and Spark.",
+      "zh": "Oracle R Advanced Analytics for Hadoop（ORAAH），一个 R 语言接口，可在 Hadoop 与 Spark 上运行并行分析与机器学习。"
+    },
+    "Python": {
+      "en": "The Python runtime versions available for writing Spark, Hive, and Hadoop Streaming applications.",
+      "zh": "Python 运行时及相关包管理工具，可用于编写 Spark、Hive、Hadoop Streaming 等应用与脚本。"
+    },
+    "Scala": {
+      "en": "The Scala runtime version used to compile and run Spark and other JVM-based big data applications.",
+      "zh": "Scala 运行时，用于编译和运行 Spark 及其他基于 JVM 的大数据应用。"
+    },
+    "Schema Registry": {
+      "en": "Schema Registry, a central repository for managing and versioning Kafka message schemas.",
+      "zh": "Schema Registry，一个集中式仓库，用于管理 Kafka 消息的 Schema 及其版本。"
+    },
+    "Trino": {
+      "en": "Trino, a distributed SQL query engine for fast interactive analytics across heterogeneous data sources.",
+      "zh": "Trino，一个分布式 SQL 查询引擎，可跨异构数据源进行快速交互式分析。"
+    }
+  },
+  "releases": [
+    "ODH 2.2.2",
+    "ODH 2.2.1",
+    "ODH 2.2.0",
+    "ODH 2.x",
+    "ODH 1.x"
+  ],
+  "releaseInfo": {
+    "ODH 2.2.0": {
+      "title": "ODH 2.2.x Component Versions",
+      "hadoopBase": null,
+      "footnotes": [
+        "Ranger 2.5.0 doesn't allow users to import policies with users that aren't available as a part of the system and fails the policy import. For more information, see Ranger Import and Export Configurations.",
+        "If you're running Spark jobs, you must apply the ARU patch and relaunch the Spark applications before applying ODH 2.2.0 patch."
+      ],
+      "bdsReleases": [
+        "3.1.1"
+      ]
+    },
+    "ODH 2.2.1": {
+      "title": "ODH 2.2.x Component Versions",
+      "hadoopBase": null,
+      "footnotes": [
+        "Ranger 2.5.0 doesn't allow users to import policies with users that aren't available as a part of the system and fails the policy import. For more information, see Ranger Import and Export Configurations.",
+        "If you're running Spark jobs, you must apply the ARU patch and relaunch the Spark applications before applying ODH 2.2.0 patch."
+      ],
+      "bdsReleases": [
+        "3.3.0"
+      ]
+    },
+    "ODH 2.2.2": {
+      "title": "ODH 2.2.x Component Versions",
+      "hadoopBase": null,
+      "footnotes": [
+        "Ranger 2.5.0 doesn't allow users to import policies with users that aren't available as a part of the system and fails the policy import. For more information, see Ranger Import and Export Configurations.",
+        "If you're running Spark jobs, you must apply the ARU patch and relaunch the Spark applications before applying ODH 2.2.0 patch."
+      ],
+      "bdsReleases": [
+        "3.4.0"
+      ]
+    },
+    "ODH 2.x": {
+      "title": "ODH 2.x Based on Apache Hadoop 3.3.3",
+      "hadoopBase": "3.3.3",
+      "footnotes": [],
+      "bdsReleases": [
+        "3.1.0",
+        "3.0.29",
+        "3.0.28",
+        "3.0.27",
+        "3.0.26",
+        "3.0.25"
+      ]
+    },
+    "ODH 1.x": {
+      "title": "ODH 1.x Based on Apache Hadoop 3.1",
+      "hadoopBase": "3.1",
+      "footnotes": [],
+      "bdsReleases": [
+        "3.0.28",
+        "3.0.27",
+        "3.0.26",
+        "3.0.25"
+      ]
+    }
+  },
+  "applications": {
+    "Apache Ambari": {
+      "ODH 2.2.2": "3.0",
+      "ODH 2.2.1": "2.7.5",
+      "ODH 2.2.0": "2.7.5",
+      "ODH 2.x": "2.7.5",
+      "ODH 1.x": "2.7.5"
+    },
+    "Apache Flink": {
+      "ODH 2.2.2": "1.15.2",
+      "ODH 2.2.1": "1.15.2",
+      "ODH 2.2.0": "1.15.2",
+      "ODH 2.x": "1.15.2",
+      "ODH 1.x": "1.15.2"
+    },
+    "Apache Flume": {
+      "ODH 2.2.2": "1.10.0",
+      "ODH 2.2.1": "1.10.0",
+      "ODH 2.2.0": "1.10.0",
+      "ODH 2.x": "1.10.0",
+      "ODH 1.x": "1.10.0"
+    },
+    "Apache Hadoop (HDFS, YARN, MR)": {
+      "ODH 2.2.2": "3.4.1",
+      "ODH 2.2.1": "3.4.1",
+      "ODH 2.2.0": "3.4.1",
+      "ODH 2.x": "3.3.3",
+      "ODH 1.x": "3.1.2"
+    },
+    "Apache HBase": {
+      "ODH 2.2.2": "2.4.13",
+      "ODH 2.2.1": "2.4.13",
+      "ODH 2.2.0": "2.4.13",
+      "ODH 2.x": "2.4.13",
+      "ODH 1.x": "2.2.6"
+    },
+    "Apache Hive": {
+      "ODH 2.2.2": "3.1.3",
+      "ODH 2.2.1": "3.1.3",
+      "ODH 2.2.0": "3.1.3",
+      "ODH 2.x": "3.1.3",
+      "ODH 1.x": "3.1.2"
+    },
+    "Apache Hue": {
+      "ODH 2.2.2": "4.10.0",
+      "ODH 2.2.1": "4.10.0",
+      "ODH 2.2.0": "4.10.0",
+      "ODH 2.x": "4.10.0",
+      "ODH 1.x": "4.10.0"
+    },
+    "Apache JupyterHub": {
+      "ODH 2.2.2": "2.1.1",
+      "ODH 2.2.1": "2.1.1",
+      "ODH 2.2.0": "2.1.1",
+      "ODH 2.x": "2.1.1",
+      "ODH 1.x": "2.1.1"
+    },
+    "Apache Kafka": {
+      "ODH 2.2.2": "3.2.0",
+      "ODH 2.2.1": "3.2.0",
+      "ODH 2.2.0": "3.2.0",
+      "ODH 2.x": "3.2.0",
+      "ODH 1.x": "3.2.0"
+    },
+    "Apache Livy": {
+      "ODH 2.2.2": "0.7.1",
+      "ODH 2.2.1": "0.7.1",
+      "ODH 2.2.0": "0.7.1",
+      "ODH 2.x": "0.7.1",
+      "ODH 1.x": "0.7.1"
+    },
+    "Apache Oozie": {
+      "ODH 2.2.2": "5.2.1",
+      "ODH 2.2.1": "5.2.1",
+      "ODH 2.2.0": "5.2.1",
+      "ODH 2.x": "5.2.1",
+      "ODH 1.x": "5.2.0"
+    },
+    "Apache Ranger": {
+      "ODH 2.2.2": "2.5.0",
+      "ODH 2.2.1": "2.5.0",
+      "ODH 2.2.0": "2.5.0",
+      "ODH 2.x": "2.3.0",
+      "ODH 1.x": "2.1.0"
+    },
+    "Apache Spark": {
+      "ODH 2.2.2": "3.5.6",
+      "ODH 2.2.1": "3.5.6",
+      "ODH 2.2.0": "3.2.1",
+      "ODH 2.x": "3.2.1",
+      "ODH 1.x": "3.0.2"
+    },
+    "Apache Sqoop": {
+      "ODH 2.2.2": "1.4.7",
+      "ODH 2.2.1": "1.4.7",
+      "ODH 2.2.0": "1.4.7",
+      "ODH 2.x": "1.4.7",
+      "ODH 1.x": "1.4.7"
+    },
+    "Apache Tez": {
+      "ODH 2.2.2": "0.10.2",
+      "ODH 2.2.1": "0.10.2",
+      "ODH 2.2.0": "0.10.2",
+      "ODH 2.x": "0.10.2",
+      "ODH 1.x": "0.10.0"
+    },
+    "Apache ZooKeeper": {
+      "ODH 2.2.2": "3.8.4",
+      "ODH 2.2.1": "3.8.4",
+      "ODH 2.2.0": "3.8.4",
+      "ODH 2.x": "3.7.1",
+      "ODH 1.x": "3.5.9"
+    },
+    "Kerberos": {
+      "ODH 2.2.2": "1.1-15",
+      "ODH 2.2.1": "1.1-15",
+      "ODH 2.2.0": "1.1-15",
+      "ODH 2.x": "1.1-15",
+      "ODH 1.x": "1.1-15"
+    },
+    "ODH Utilities": {
+      "ODH 2.2.2": "1",
+      "ODH 2.2.1": "1",
+      "ODH 2.2.0": "1",
+      "ODH 2.x": "1.0",
+      "ODH 1.x": "1.0"
+    },
+    "Schema Registry": {
+      "ODH 2.2.2": "1.0.0",
+      "ODH 2.2.1": "1.0.0",
+      "ODH 2.2.0": "1.0.0",
+      "ODH 2.x": "1.0.0",
+      "ODH 1.x": "1.0.0"
+    },
+    "Trino": {
+      "ODH 2.2.2": "446",
+      "ODH 2.2.1": "446",
+      "ODH 2.2.0": "389",
+      "ODH 2.x": "389",
+      "ODH 1.x": "360"
+    },
+    "Default Java runtime": {
+      "ODH 2.2.2": "Java 8",
+      "ODH 2.2.1": "Java 8",
+      "ODH 2.2.0": "Java 8",
+      "ODH 2.x": null,
+      "ODH 1.x": null
+    },
+    "Python": {
+      "ODH 2.2.2": "2.7, 3.6",
+      "ODH 2.2.1": "2.7, 3.6",
+      "ODH 2.2.0": "2.7, 3.6",
+      "ODH 2.x": null,
+      "ODH 1.x": null
+    },
+    "Scala": {
+      "ODH 2.2.2": "2.12",
+      "ODH 2.2.1": "2.12",
+      "ODH 2.2.0": "2.12",
+      "ODH 2.x": null,
+      "ODH 1.x": null
+    },
+    "HDFS Connector": {
+      "ODH 2.2.2": "3.4.1",
+      "ODH 2.2.1": "3.4.1",
+      "ODH 2.2.0": "3.4.1",
+      "ODH 2.x": null,
+      "ODH 1.x": null
+    },
+    "Apache Parquet MR": {
+      "ODH 2.2.2": null,
+      "ODH 2.2.1": null,
+      "ODH 2.2.0": null,
+      "ODH 2.x": "1.10",
+      "ODH 1.x": "1.10"
+    },
+    "InfrSolr": {
+      "ODH 2.2.2": null,
+      "ODH 2.2.1": null,
+      "ODH 2.2.0": null,
+      "ODH 2.x": "0.1.0",
+      "ODH 1.x": "0.1.0"
+    },
+    "ORAAH": {
+      "ODH 2.2.2": null,
+      "ODH 2.2.1": null,
+      "ODH 2.2.0": null,
+      "ODH 2.x": "included",
+      "ODH 1.x": "included"
+    }
+  },
+  "bdsReleases": [
+    {
+      "release": "3.4.0",
+      "odhVersions": [
+        "ODH 2.2.2"
+      ],
+      "jdk": "Java 8",
+      "os": "OS 2.4.0",
+      "linux": "OL8.10",
+      "supportStatus": "N"
+    },
+    {
+      "release": "3.3.0",
+      "odhVersions": [
+        "ODH 2.2.1"
+      ],
+      "jdk": "JDK 1.8.0_471",
+      "os": "OS 2.3.0",
+      "linux": "OL8.10",
+      "supportStatus": "N-1"
+    },
+    {
+      "release": "3.1.1",
+      "odhVersions": [
+        "ODH 2.2.0.31"
+      ],
+      "jdk": "JDK 1.8.0_451",
+      "os": "OS 2.2.0",
+      "linux": "OL8.10",
+      "supportStatus": "N-2"
+    },
+    {
+      "release": "3.1.0",
+      "odhVersions": [
+        "ODH 2.1.0.22"
+      ],
+      "jdk": "JDK 1.8.0_431",
+      "os": "OS 2.1.0",
+      "linux": "OL8.10",
+      "supportStatus": null
+    },
+    {
+      "release": "3.0.29",
+      "odhVersions": [
+        "ODH 2.0.10.22"
+      ],
+      "jdk": "JDK 1.8.0_411",
+      "os": "OS 1.29.0",
+      "linux": "OL7.9",
+      "supportStatus": null
+    },
+    {
+      "release": "3.0.28",
+      "odhVersions": [
+        "ODH 2.0.9.41",
+        "ODH 1.1.13.21"
+      ],
+      "jdk": "JDK 1.8.0_411",
+      "os": "OS 1.28.0",
+      "linux": "OL7.9",
+      "supportStatus": null
+    },
+    {
+      "release": "3.0.27",
+      "odhVersions": [
+        "ODH 2.0.8.45",
+        "ODH 1.1.12.16",
+        "ODH 0.9.10.6"
+      ],
+      "jdk": "JDK 1.8.0_411",
+      "os": "OS 1.27.0",
+      "linux": "OL7.9",
+      "supportStatus": null
+    },
+    {
+      "release": "3.0.26",
+      "odhVersions": [
+        "ODH 2.0.7.11",
+        "ODH 1.1.11.7",
+        "ODH 0.9.9.7"
+      ],
+      "jdk": "JDK 1.8.0_381",
+      "os": "OS 1.26.0",
+      "linux": "OL7.9",
+      "supportStatus": null
+    },
+    {
+      "release": "3.0.25",
+      "odhVersions": [
+        "ODH 2.0.6.5",
+        "ODH 1.1.10.4",
+        "ODH 0.9.8.3"
+      ],
+      "jdk": "JDK 1.8.0_381",
+      "os": "OS 1.25.0",
+      "linux": "OL7.9",
+      "supportStatus": null
+    }
+  ]
+};
+
+  </script>
+  <script>
 window.DomUtils = (function () {
   function el(tag, props, children) {
     const node = document.createElement(tag);
@@ -8696,7 +10146,7 @@ window.I18n = (function () {
     en: {
       docTitle: 'Cloud EMR Version Intelligence Console',
       headerTitle: 'Cloud EMR Version Intelligence Console',
-      headerSubtitle: 'Version & Support Lifecycle Tracking for AWS EMR, Azure HDInsight, GCP Dataproc & Alibaba Cloud EMR',
+      headerSubtitle: 'Version & Support Lifecycle Tracking for AWS EMR, Azure HDInsight, GCP Dataproc, Alibaba Cloud EMR, Huawei Cloud MRS & Oracle BDS',
       themeToggleAria: 'Toggle day and night theme',
       langToggleAria: 'Switch interface language',
       homeLinkAria: 'Back to home',
@@ -8740,13 +10190,38 @@ window.I18n = (function () {
       statSupportedUntil: 'Supported until',
       statAvailableUntil: 'Available until',
       statDataAsOf: 'Data as of',
+      // 华为云 MRS
+      statCatalog: 'Catalog',
+      catalogCurrent: 'Currently offered',
+      catalogOffline: 'Offline (retired)',
+      lifecycleForRelease: 'Lifecycle (base version and its patch versions):',
+      colStatus: 'Status',
+      colReleaseDate: 'Release date',
+      colAvailability: 'Availability',
+      availabilityOpen: 'Open to all',
+      availabilityRestricted: 'Restricted (support ticket required)',
+      statusReleased: 'Released',
+      // Oracle BDS
+      statHadoopBase: 'Apache Hadoop base',
+      bdsReleasesForLine: 'BDS releases shipping this ODH line:',
+      noBdsReleaseForLine: 'No BDS release in the current release table ships this ODH line.',
+      vendorNote: 'Vendor note',
+      modeBdsReleases: 'BDS Release Map',
+      bdsReleasesHint: 'BDS release → ODH / JDK / OS mapping. Only the latest release (N) and the two before it (N-1, N-2) are supported:',
+      colBdsRelease: 'BDS release',
+      colOdhVersion: 'ODH version',
+      colJdk: 'JDK',
+      colOsVersion: 'OS version',
+      colLinux: 'Linux version',
+      colSupportWindow: 'Support window',
+      outOfSupportWindow: 'Outside N-2',
       yes: 'Yes',
       no: 'No',
     },
     zh: {
       docTitle: 'Cloud EMR 版本情报控制台',
       headerTitle: 'Cloud EMR 版本情报控制台',
-      headerSubtitle: 'AWS EMR、Azure HDInsight、GCP Dataproc 与阿里云 EMR 的版本与支持生命周期跟踪',
+      headerSubtitle: 'AWS EMR、Azure HDInsight、GCP Dataproc、阿里云 EMR、华为云 MRS 与 Oracle BDS 的版本与支持生命周期跟踪',
       themeToggleAria: '切换昼夜主题',
       langToggleAria: '切换界面语言',
       homeLinkAria: '返回首页',
@@ -8790,6 +10265,31 @@ window.I18n = (function () {
       statSupportedUntil: '支持截止',
       statAvailableUntil: '可用截止',
       statDataAsOf: '数据截至',
+      // 华为云 MRS
+      statCatalog: '版本目录',
+      catalogCurrent: '在售版本',
+      catalogOffline: '已下线版本',
+      lifecycleForRelease: '生命周期（基础版本及其补丁版本）：',
+      colStatus: '状态',
+      colReleaseDate: '发布日期',
+      colAvailability: '开放范围',
+      availabilityOpen: '全网开放',
+      availabilityRestricted: '受限（需提交工单开通）',
+      statusReleased: '已发布',
+      // Oracle BDS
+      statHadoopBase: 'Hadoop 基线版本',
+      bdsReleasesForLine: '搭载该 ODH 版本线的 BDS 版本：',
+      noBdsReleaseForLine: '当前发行版本表中没有搭载该 ODH 版本线的 BDS 版本。',
+      vendorNote: '官方注释',
+      modeBdsReleases: 'BDS 版本映射',
+      bdsReleasesHint: 'BDS 版本与 ODH / JDK / OS 的对应关系。仅最新版本（N）及其前两个版本（N-1、N-2）受支持：',
+      colBdsRelease: 'BDS 版本',
+      colOdhVersion: 'ODH 版本',
+      colJdk: 'JDK',
+      colOsVersion: 'OS 版本',
+      colLinux: 'Linux 版本',
+      colSupportWindow: '支持窗口',
+      outOfSupportWindow: '超出 N-2',
       yes: '是',
       no: '否',
     },
@@ -10329,6 +11829,703 @@ window.AliyunEmrView = (function () {
 
   </script>
   <script>
+(function (root) {
+  function getReleases(data) {
+    return data.releases.slice();
+  }
+
+  function getAppNames(data) {
+    return Object.keys(data.applications).sort();
+  }
+
+  function getReleaseRow(data, release) {
+    return getAppNames(data).map(function (app) {
+      return [app, data.applications[app][release]];
+    });
+  }
+
+  function getReleaseInfo(data, release) {
+    return data.releaseInfo[release];
+  }
+
+  // 组件表里的版本标签（如 "MRS 3.6.0-LTS.x"）对应的生命周期行：基础版本 + 其补丁版本，
+  // 映射关系由 fetch 脚本写入 releaseInfo[release].lifecycleKeys。
+  function getReleaseLifecycle(data, release) {
+    const info = data.releaseInfo[release];
+    const keys = (info && info.lifecycleKeys) || [];
+    return (data.lifecycle || []).filter(function (row) {
+      return keys.indexOf(row.version) !== -1;
+    });
+  }
+
+  function getAppHistory(data, app) {
+    return data.releases.map(function (release) {
+      return [release, data.applications[app][release]];
+    });
+  }
+
+  function getDistinctVersions(data, app) {
+    const versions = [];
+    data.releases.forEach(function (release) {
+      const v = data.applications[app][release];
+      if (v && versions.indexOf(v) === -1) versions.push(v);
+    });
+    return versions;
+  }
+
+  function findReleasesByVersion(data, app, version) {
+    return data.releases.filter(function (release) {
+      return data.applications[app][release] === version;
+    });
+  }
+
+  function compareReleases(data, releases) {
+    const apps = getAppNames(data);
+    const headers = ['Application'].concat(releases);
+    const rows = apps.map(function (app) {
+      const row = [app];
+      releases.forEach(function (release) {
+        row.push(data.applications[app][release]);
+      });
+      return row;
+    });
+    return { headers: headers, rows: rows };
+  }
+
+  const HuaweiMrsQueries = {
+    getReleases: getReleases,
+    getAppNames: getAppNames,
+    getReleaseRow: getReleaseRow,
+    getReleaseInfo: getReleaseInfo,
+    getReleaseLifecycle: getReleaseLifecycle,
+    getAppHistory: getAppHistory,
+    getDistinctVersions: getDistinctVersions,
+    findReleasesByVersion: findReleasesByVersion,
+    compareReleases: compareReleases,
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = HuaweiMrsQueries;
+  } else {
+    root.HuaweiMrsQueries = HuaweiMrsQueries;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+
+  </script>
+  <script>
+window.HuaweiMrsView = (function () {
+  const el = window.DomUtils.el;
+  const clear = window.DomUtils.clear;
+  const renderTable = window.DomUtils.renderTable;
+  const renderStatTiles = window.DomUtils.renderStatTiles;
+  const q = window.HuaweiMrsQueries;
+  const t = window.I18n.t;
+
+  // 描述性文本已双语化（{en, zh}）：按当前语言取值，缺中文回退英文，兼容旧的纯字符串。
+  function pickLang(v) {
+    if (v === null || v === undefined) return '';
+    if (typeof v === 'string') return v;
+    return v[window.I18n.getLang()] || v.en || '';
+  }
+  function desc(descMap, app) {
+    return pickLang(descMap[app]);
+  }
+
+  function statusText(status) {
+    return status === 'Released' ? t('statusReleased') : status;
+  }
+
+  function lifecycleHeaders() {
+    return [t('colRelease'), t('colStatus'), t('colReleaseDate'), 'EOM', 'EOFS', 'EOS', t('colAvailability')];
+  }
+
+  function lifecycleRows(rows) {
+    return rows.map(function (row) {
+      return [
+        row.version,
+        statusText(row.status),
+        row.releaseDate,
+        row.eom,
+        row.eofs,
+        row.eos,
+        row.openToAll ? t('availabilityOpen') : t('availabilityRestricted'),
+      ];
+    });
+  }
+
+  function renderSupportBanner(data) {
+    const policy = data.standardSupportPolicy;
+    if (!policy) return el('div');
+    return el('div', { class: 'support-banner' }, [
+      el('div', { class: 'support-banner-head' }, [
+        el('span', { class: 'support-banner-title' }, [t('supportPolicy')]),
+        el('a', { class: 'support-banner-link', href: policy.source, target: '_blank' }, [t('viewOfficialSource')]),
+      ]),
+      el('p', { class: 'hint' }, [pickLang(policy.note)]),
+      renderStatTiles([{ label: t('statDataAsOf'), value: data.dataAsOf }]),
+    ]);
+  }
+
+  // ---- Mode 1: query by release ----
+  function renderByRelease(container, data) {
+    clear(container);
+    const releases = q.getReleases(data);
+    const infoWrap = el('div', { class: 'field' });
+    const resultWrap = el('div', { class: 'result' });
+
+    function renderResult(release) {
+      clear(infoWrap);
+      clear(resultWrap);
+      const info = q.getReleaseInfo(data, release) || {};
+      infoWrap.appendChild(renderStatTiles([
+        { label: t('statCatalog'), value: info.catalog === 'current' ? t('catalogCurrent') : t('catalogOffline') },
+      ]));
+      const lifecycle = q.getReleaseLifecycle(data, release);
+      if (lifecycle.length) {
+        infoWrap.appendChild(el('p', { class: 'hint' }, [t('lifecycleForRelease')]));
+        infoWrap.appendChild(renderTable(lifecycleHeaders(), lifecycleRows(lifecycle)));
+      } else {
+        infoWrap.appendChild(el('p', { class: 'hint' }, [t('lifecycleNotPublished')]));
+      }
+      const descriptions = data.applicationDescriptions || {};
+      const rows = q.getReleaseRow(data, release).map(function (row) {
+        return [row[0], row[1], desc(descriptions, row[0])];
+      });
+      resultWrap.appendChild(renderTable([t('colApplication'), t('colVersion'), t('colDescription')], rows, 'release-table'));
+    }
+
+    const releaseSelect = el('select', {
+      class: 'release-select',
+      onchange: function (e) { renderResult(e.target.value); },
+    }, releases.map(function (r) { return el('option', { value: r }, [r]); }));
+
+    container.appendChild(el('div', { class: 'query-panel' }, [
+      el('div', { class: 'filters' }, [
+        el('div', { class: 'field' }, [el('label', null, [t('releaseLabel'), releaseSelect])]),
+      ]),
+      infoWrap,
+      resultWrap,
+    ]));
+
+    renderResult(releases[0]);
+  }
+
+  // ---- Mode 2: query by application ----
+  function renderByApp(container, data) {
+    clear(container);
+    const appNames = q.getAppNames(data);
+    const resultWrap = el('div', { class: 'result' });
+
+    function renderResult(app) {
+      clear(resultWrap);
+      resultWrap.appendChild(renderTable([t('colRelease'), t('colVersion')], q.getAppHistory(data, app)));
+    }
+
+    const appSelect = el('select', {
+      class: 'app-select',
+      onchange: function (e) { renderResult(e.target.value); },
+    }, appNames.map(function (a) { return el('option', { value: a }, [a]); }));
+
+    container.appendChild(el('div', { class: 'query-panel' }, [
+      el('div', { class: 'filters' }, [
+        el('div', { class: 'field' }, [el('label', null, [t('applicationLabel'), appSelect])]),
+      ]),
+      resultWrap,
+    ]));
+
+    renderResult(appNames[0]);
+  }
+
+  // ---- Mode 3: reverse lookup by version ----
+  function renderByVersion(container, data) {
+    clear(container);
+    const appNames = q.getAppNames(data);
+    const versionSelectWrap = el('div', { class: 'field' });
+    const resultWrap = el('div', { class: 'result' });
+
+    function renderResult(app, version) {
+      clear(resultWrap);
+      const releases = q.findReleasesByVersion(data, app, version);
+      if (releases.length === 0) {
+        resultWrap.appendChild(el('p', { class: 'empty-msg' }, [t('noReleasesForVersion')]));
+        return;
+      }
+      resultWrap.appendChild(renderTable([t('colRelease')], releases.map(function (r) { return [r]; })));
+    }
+
+    function renderVersionOptions(app) {
+      clear(versionSelectWrap);
+      const versions = q.getDistinctVersions(data, app);
+      if (versions.length === 0) {
+        clear(resultWrap);
+        resultWrap.appendChild(el('p', null, [t('noTrackedVersions')]));
+        return;
+      }
+      const versionSelect = el('select', {
+        class: 'version-select',
+        onchange: function (e) { renderResult(app, e.target.value); },
+      }, versions.map(function (v) { return el('option', { value: v }, [v]); }));
+      versionSelectWrap.appendChild(el('label', null, [t('versionLabel'), versionSelect]));
+      renderResult(app, versions[0]);
+    }
+
+    const appSelect = el('select', {
+      class: 'app-select',
+      onchange: function (e) { renderVersionOptions(e.target.value); },
+    }, appNames.map(function (a) { return el('option', { value: a }, [a]); }));
+
+    container.appendChild(el('div', { class: 'query-panel' }, [
+      el('div', { class: 'filters' }, [
+        el('div', { class: 'field' }, [el('label', null, [t('applicationLabel'), appSelect])]),
+        versionSelectWrap,
+      ]),
+      resultWrap,
+    ]));
+
+    renderVersionOptions(appNames[0]);
+  }
+
+  // ---- Mode 4: compare releases ----
+  function renderCompare(container, data) {
+    clear(container);
+    const releases = q.getReleases(data);
+    const checkboxWrap = el('div', { class: 'compare-checkboxes' });
+    const resultWrap = el('div', { class: 'result' });
+    const selections = [];
+
+    function renderResult() {
+      clear(resultWrap);
+      if (selections.length === 0) {
+        resultWrap.appendChild(el('p', { class: 'empty-msg' }, [t('selectAtLeastOne')]));
+        return;
+      }
+      const compared = q.compareReleases(data, selections);
+      resultWrap.appendChild(renderTable(compared.headers, compared.rows));
+    }
+
+    releases.forEach(function (release) {
+      const checkbox = el('input', {
+        type: 'checkbox',
+        onchange: function (e) {
+          if (e.target.checked) {
+            selections.push(release);
+          } else {
+            const idx = selections.indexOf(release);
+            if (idx !== -1) selections.splice(idx, 1);
+          }
+          renderResult();
+        },
+      });
+      checkboxWrap.appendChild(el('label', { class: 'compare-item' }, [checkbox, ' ' + release]));
+    });
+
+    container.appendChild(el('div', { class: 'query-panel' }, [
+      el('p', { class: 'hint' }, [t('compareHint')]),
+      checkboxWrap,
+      resultWrap,
+    ]));
+
+    renderResult();
+  }
+
+  const MODES = [
+    { id: 'by-release', labelKey: 'modeByRelease', render: renderByRelease },
+    { id: 'by-app', labelKey: 'modeByApp', render: renderByApp },
+    { id: 'by-version', labelKey: 'modeByVersion', render: renderByVersion },
+    { id: 'compare', labelKey: 'modeCompare', render: renderCompare },
+  ];
+
+  function mount(container, data) {
+    clear(container);
+    container.appendChild(renderSupportBanner(data));
+
+    const tabBar = el('div', { class: 'sub-tab-bar' });
+    const panel = el('div', { class: 'sub-tab-panel' });
+
+    function selectMode(modeId) {
+      Array.prototype.forEach.call(tabBar.children, function (btn) {
+        btn.classList.toggle('active', btn.dataset.modeId === modeId);
+      });
+      const mode = MODES.filter(function (m) { return m.id === modeId; })[0];
+      mode.render(panel, data);
+    }
+
+    MODES.forEach(function (mode) {
+      const btn = el('button', {
+        class: 'sub-tab-btn',
+        onclick: function () { selectMode(mode.id); },
+      }, [t(mode.labelKey)]);
+      btn.dataset.modeId = mode.id;
+      tabBar.appendChild(btn);
+    });
+
+    container.appendChild(tabBar);
+    container.appendChild(panel);
+
+    selectMode(MODES[0].id);
+  }
+
+  return { mount: mount };
+})();
+
+  </script>
+  <script>
+(function (root) {
+  function getReleases(data) {
+    return data.releases.slice();
+  }
+
+  function getAppNames(data) {
+    return Object.keys(data.applications).sort();
+  }
+
+  function getReleaseRow(data, release) {
+    return getAppNames(data).map(function (app) {
+      return [app, data.applications[app][release]];
+    });
+  }
+
+  function getReleaseInfo(data, release) {
+    return data.releaseInfo[release];
+  }
+
+  function getBdsReleases(data) {
+    return (data.bdsReleases || []).slice();
+  }
+
+  // 搭载某个 ODH 版本线（如 "ODH 2.x"）的 BDS 版本行，映射关系由 fetch 脚本写入
+  // releaseInfo[release].bdsReleases，保持 BDS 发行版本表的原始顺序（新版本在前）。
+  function getBdsReleasesForLine(data, release) {
+    const info = data.releaseInfo[release];
+    const names = (info && info.bdsReleases) || [];
+    return getBdsReleases(data).filter(function (row) {
+      return names.indexOf(row.release) !== -1;
+    });
+  }
+
+  function getAppHistory(data, app) {
+    return data.releases.map(function (release) {
+      return [release, data.applications[app][release]];
+    });
+  }
+
+  function getDistinctVersions(data, app) {
+    const versions = [];
+    data.releases.forEach(function (release) {
+      const v = data.applications[app][release];
+      if (v && versions.indexOf(v) === -1) versions.push(v);
+    });
+    return versions;
+  }
+
+  function findReleasesByVersion(data, app, version) {
+    return data.releases.filter(function (release) {
+      return data.applications[app][release] === version;
+    });
+  }
+
+  function compareReleases(data, releases) {
+    const apps = getAppNames(data);
+    const headers = ['Application'].concat(releases);
+    const rows = apps.map(function (app) {
+      const row = [app];
+      releases.forEach(function (release) {
+        row.push(data.applications[app][release]);
+      });
+      return row;
+    });
+    return { headers: headers, rows: rows };
+  }
+
+  const OracleBdsQueries = {
+    getReleases: getReleases,
+    getAppNames: getAppNames,
+    getReleaseRow: getReleaseRow,
+    getReleaseInfo: getReleaseInfo,
+    getBdsReleases: getBdsReleases,
+    getBdsReleasesForLine: getBdsReleasesForLine,
+    getAppHistory: getAppHistory,
+    getDistinctVersions: getDistinctVersions,
+    findReleasesByVersion: findReleasesByVersion,
+    compareReleases: compareReleases,
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = OracleBdsQueries;
+  } else {
+    root.OracleBdsQueries = OracleBdsQueries;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+
+  </script>
+  <script>
+window.OracleBdsView = (function () {
+  const el = window.DomUtils.el;
+  const clear = window.DomUtils.clear;
+  const renderTable = window.DomUtils.renderTable;
+  const renderStatTiles = window.DomUtils.renderStatTiles;
+  const q = window.OracleBdsQueries;
+  const t = window.I18n.t;
+
+  // 描述性文本已双语化（{en, zh}）：按当前语言取值，缺中文回退英文，兼容旧的纯字符串。
+  function pickLang(v) {
+    if (v === null || v === undefined) return '';
+    if (typeof v === 'string') return v;
+    return v[window.I18n.getLang()] || v.en || '';
+  }
+  function desc(descMap, app) {
+    return pickLang(descMap[app]);
+  }
+
+  function bdsHeaders() {
+    return [t('colBdsRelease'), t('colOdhVersion'), t('colJdk'), t('colOsVersion'), t('colLinux'), t('colSupportWindow')];
+  }
+
+  // odhVersions 是数组（一个 BDS 版本可同时提供多个 ODH 版本），按行拼接展示。
+  function bdsRows(rows) {
+    return rows.map(function (row) {
+      return [
+        row.release,
+        (row.odhVersions || []).join(' / '),
+        row.jdk,
+        row.os,
+        row.linux,
+        row.supportStatus || t('outOfSupportWindow'),
+      ];
+    });
+  }
+
+  function renderSupportBanner(data) {
+    const policy = data.standardSupportPolicy;
+    if (!policy) return el('div');
+    return el('div', { class: 'support-banner' }, [
+      el('div', { class: 'support-banner-head' }, [
+        el('span', { class: 'support-banner-title' }, [t('supportPolicy')]),
+        el('a', { class: 'support-banner-link', href: policy.source, target: '_blank' }, [t('viewOfficialSource')]),
+      ]),
+      el('p', { class: 'hint' }, [pickLang(policy.note)]),
+      renderStatTiles([{ label: t('statDataAsOf'), value: data.dataAsOf }]),
+    ]);
+  }
+
+  // ---- Mode 1: query by release (ODH line) ----
+  function renderByRelease(container, data) {
+    clear(container);
+    const releases = q.getReleases(data);
+    const infoWrap = el('div', { class: 'field' });
+    const resultWrap = el('div', { class: 'result' });
+
+    function renderResult(release) {
+      clear(infoWrap);
+      clear(resultWrap);
+      const info = q.getReleaseInfo(data, release) || {};
+      if (info.hadoopBase) {
+        infoWrap.appendChild(renderStatTiles([{ label: t('statHadoopBase'), value: info.hadoopBase }]));
+      }
+      const bds = q.getBdsReleasesForLine(data, release);
+      if (bds.length) {
+        infoWrap.appendChild(el('p', { class: 'hint' }, [t('bdsReleasesForLine')]));
+        infoWrap.appendChild(renderTable(bdsHeaders(), bdsRows(bds)));
+      } else {
+        infoWrap.appendChild(el('p', { class: 'hint' }, [t('noBdsReleaseForLine')]));
+      }
+      (info.footnotes || []).forEach(function (note, i) {
+        // 脚注为官方文档原文（英文），不做翻译。
+        infoWrap.appendChild(el('p', { class: 'hint' }, [t('vendorNote') + ' ' + (i + 1) + ': ' + note]));
+      });
+      const descriptions = data.applicationDescriptions || {};
+      const rows = q.getReleaseRow(data, release).map(function (row) {
+        return [row[0], row[1], desc(descriptions, row[0])];
+      });
+      resultWrap.appendChild(renderTable([t('colApplication'), t('colVersion'), t('colDescription')], rows, 'release-table'));
+    }
+
+    const releaseSelect = el('select', {
+      class: 'release-select',
+      onchange: function (e) { renderResult(e.target.value); },
+    }, releases.map(function (r) { return el('option', { value: r }, [r]); }));
+
+    container.appendChild(el('div', { class: 'query-panel' }, [
+      el('div', { class: 'filters' }, [
+        el('div', { class: 'field' }, [el('label', null, [t('releaseLabel'), releaseSelect])]),
+      ]),
+      infoWrap,
+      resultWrap,
+    ]));
+
+    renderResult(releases[0]);
+  }
+
+  // ---- Mode 2: query by application ----
+  function renderByApp(container, data) {
+    clear(container);
+    const appNames = q.getAppNames(data);
+    const resultWrap = el('div', { class: 'result' });
+
+    function renderResult(app) {
+      clear(resultWrap);
+      resultWrap.appendChild(renderTable([t('colRelease'), t('colVersion')], q.getAppHistory(data, app)));
+    }
+
+    const appSelect = el('select', {
+      class: 'app-select',
+      onchange: function (e) { renderResult(e.target.value); },
+    }, appNames.map(function (a) { return el('option', { value: a }, [a]); }));
+
+    container.appendChild(el('div', { class: 'query-panel' }, [
+      el('div', { class: 'filters' }, [
+        el('div', { class: 'field' }, [el('label', null, [t('applicationLabel'), appSelect])]),
+      ]),
+      resultWrap,
+    ]));
+
+    renderResult(appNames[0]);
+  }
+
+  // ---- Mode 3: reverse lookup by version ----
+  function renderByVersion(container, data) {
+    clear(container);
+    const appNames = q.getAppNames(data);
+    const versionSelectWrap = el('div', { class: 'field' });
+    const resultWrap = el('div', { class: 'result' });
+
+    function renderResult(app, version) {
+      clear(resultWrap);
+      const releases = q.findReleasesByVersion(data, app, version);
+      if (releases.length === 0) {
+        resultWrap.appendChild(el('p', { class: 'empty-msg' }, [t('noReleasesForVersion')]));
+        return;
+      }
+      resultWrap.appendChild(renderTable([t('colRelease')], releases.map(function (r) { return [r]; })));
+    }
+
+    function renderVersionOptions(app) {
+      clear(versionSelectWrap);
+      const versions = q.getDistinctVersions(data, app);
+      if (versions.length === 0) {
+        clear(resultWrap);
+        resultWrap.appendChild(el('p', null, [t('noTrackedVersions')]));
+        return;
+      }
+      const versionSelect = el('select', {
+        class: 'version-select',
+        onchange: function (e) { renderResult(app, e.target.value); },
+      }, versions.map(function (v) { return el('option', { value: v }, [v]); }));
+      versionSelectWrap.appendChild(el('label', null, [t('versionLabel'), versionSelect]));
+      renderResult(app, versions[0]);
+    }
+
+    const appSelect = el('select', {
+      class: 'app-select',
+      onchange: function (e) { renderVersionOptions(e.target.value); },
+    }, appNames.map(function (a) { return el('option', { value: a }, [a]); }));
+
+    container.appendChild(el('div', { class: 'query-panel' }, [
+      el('div', { class: 'filters' }, [
+        el('div', { class: 'field' }, [el('label', null, [t('applicationLabel'), appSelect])]),
+        versionSelectWrap,
+      ]),
+      resultWrap,
+    ]));
+
+    renderVersionOptions(appNames[0]);
+  }
+
+  // ---- Mode 4: compare releases ----
+  function renderCompare(container, data) {
+    clear(container);
+    const releases = q.getReleases(data);
+    const checkboxWrap = el('div', { class: 'compare-checkboxes' });
+    const resultWrap = el('div', { class: 'result' });
+    const selections = [];
+
+    function renderResult() {
+      clear(resultWrap);
+      if (selections.length === 0) {
+        resultWrap.appendChild(el('p', { class: 'empty-msg' }, [t('selectAtLeastOne')]));
+        return;
+      }
+      const compared = q.compareReleases(data, selections);
+      resultWrap.appendChild(renderTable(compared.headers, compared.rows));
+    }
+
+    releases.forEach(function (release) {
+      const checkbox = el('input', {
+        type: 'checkbox',
+        onchange: function (e) {
+          if (e.target.checked) {
+            selections.push(release);
+          } else {
+            const idx = selections.indexOf(release);
+            if (idx !== -1) selections.splice(idx, 1);
+          }
+          renderResult();
+        },
+      });
+      checkboxWrap.appendChild(el('label', { class: 'compare-item' }, [checkbox, ' ' + release]));
+    });
+
+    container.appendChild(el('div', { class: 'query-panel' }, [
+      el('p', { class: 'hint' }, [t('compareHint')]),
+      checkboxWrap,
+      resultWrap,
+    ]));
+
+    renderResult();
+  }
+
+  // ---- Mode 5: BDS release → ODH / JDK / OS map ----
+  function renderBdsReleases(container, data) {
+    clear(container);
+    container.appendChild(el('div', { class: 'query-panel' }, [
+      el('p', { class: 'hint' }, [t('bdsReleasesHint')]),
+      el('div', { class: 'result' }, [renderTable(bdsHeaders(), bdsRows(q.getBdsReleases(data)))]),
+    ]));
+  }
+
+  const MODES = [
+    { id: 'by-release', labelKey: 'modeByRelease', render: renderByRelease },
+    { id: 'by-app', labelKey: 'modeByApp', render: renderByApp },
+    { id: 'by-version', labelKey: 'modeByVersion', render: renderByVersion },
+    { id: 'compare', labelKey: 'modeCompare', render: renderCompare },
+    { id: 'bds-releases', labelKey: 'modeBdsReleases', render: renderBdsReleases },
+  ];
+
+  function mount(container, data) {
+    clear(container);
+    container.appendChild(renderSupportBanner(data));
+
+    const tabBar = el('div', { class: 'sub-tab-bar' });
+    const panel = el('div', { class: 'sub-tab-panel' });
+
+    function selectMode(modeId) {
+      Array.prototype.forEach.call(tabBar.children, function (btn) {
+        btn.classList.toggle('active', btn.dataset.modeId === modeId);
+      });
+      const mode = MODES.filter(function (m) { return m.id === modeId; })[0];
+      mode.render(panel, data);
+    }
+
+    MODES.forEach(function (mode) {
+      const btn = el('button', {
+        class: 'sub-tab-btn',
+        onclick: function () { selectMode(mode.id); },
+      }, [t(mode.labelKey)]);
+      btn.dataset.modeId = mode.id;
+      tabBar.appendChild(btn);
+    });
+
+    container.appendChild(tabBar);
+    container.appendChild(panel);
+
+    selectMode(MODES[0].id);
+  }
+
+  return { mount: mount };
+})();
+
+  </script>
+  <script>
 (function () {
   const el = window.DomUtils.el;
   const clear = window.DomUtils.clear;
@@ -10340,6 +12537,8 @@ window.AliyunEmrView = (function () {
     azure: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.379 23.343a1.62 1.62 0 0 0 1.536-2.14v.002L17.35 1.76A1.62 1.62 0 0 0 15.816.657H8.184A1.62 1.62 0 0 0 6.65 1.76L.086 21.204a1.62 1.62 0 0 0 1.536 2.139h4.741a1.62 1.62 0 0 0 1.535-1.103l.977-2.892 4.947 3.675c.28.208.618.32.966.32m-3.084-12.531 3.624 10.739a.54.54 0 0 1-.51.713v-.001h-.03a.54.54 0 0 1-.322-.106l-9.287-6.9h4.853m6.313 7.006c.116-.326.13-.694.007-1.058L9.79 1.76a1.722 1.722 0 0 0-.007-.02h6.034a.54.54 0 0 1 .512.366l6.562 19.445a.54.54 0 0 1-.338.684"/></svg>',
     gcp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.19 2.38a9.344 9.344 0 0 0-9.234 6.893c.053-.02-.055.013 0 0-3.875 2.551-3.922 8.11-.247 10.941l.006-.007-.007.03a6.717 6.717 0 0 0 4.077 1.356h5.173l.03.03h5.192c6.687.053 9.376-8.605 3.835-12.35a9.365 9.365 0 0 0-2.821-4.552l-.043.043.006-.05A9.344 9.344 0 0 0 12.19 2.38zm-.358 4.146c1.244-.04 2.518.368 3.486 1.15a5.186 5.186 0 0 1 1.862 4.078v.518c3.53-.07 3.53 5.262 0 5.193h-5.193l-.008.009v-.04H6.785a2.59 2.59 0 0 1-1.067-.23h.001a2.597 2.597 0 1 1 3.437-3.437l3.013-3.012A6.747 6.747 0 0 0 8.11 8.24c.018-.01.04-.026.054-.023a5.186 5.186 0 0 1 3.67-1.69z"/></svg>',
     aliyun: '<svg viewBox="0 0 59.79 37.28" aria-hidden="true"><rect height="4.49" width="19.92" x="19.94" y="16.3"/><path d="M49.84,0H36.66l3.18,4.5,9.61,3a4.15,4.15,0,0,1,2.9,4V25.84h0a4.17,4.17,0,0,1-2.9,4l-9.61,2.94-3.18,4.5H49.84a9.94,9.94,0,0,0,9.95-10V10A10,10,0,0,0,49.84,0Z"/><path d="M10,0H23.14L20,4.5l-9.61,3a4.16,4.16,0,0,0-2.91,4V25.84h0a4.18,4.18,0,0,0,2.91,4L20,32.78l3.18,4.5H10a10,10,0,0,1-10-10V10A10,10,0,0,1,10,0Z"/></svg>',
+    huawei: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.67 6.14S1.82 7.91 1.72 9.78v.35c.08 1.51 1.22 2.4 1.22 2.4 1.83 1.79 6.26 4.04 7.3 4.55 0 0 .06.03.1-.01l.02-.04v-.04C7.52 10.8 3.67 6.14 3.67 6.14zM9.65 18.6c-.02-.08-.1-.08-.1-.08l-7.38.26c.8 1.43 2.15 2.53 3.56 2.2.96-.25 3.16-1.78 3.88-2.3.06-.05.04-.09.04-.09zm.08-.78C6.49 15.63.21 12.28.21 12.28c-.15.46-.2.9-.21 1.3v.07c0 1.07.4 1.82.4 1.82.8 1.69 2.34 2.2 2.34 2.2.7.3 1.4.31 1.4.31.12.02 4.4 0 5.54 0 .05 0 .08-.05.08-.05v-.06c0-.03-.03-.05-.03-.05zM9.06 3.19a3.42 3.42 0 00-2.57 3.15v.41c.03.6.16 1.05.16 1.05.66 2.9 3.86 7.65 4.55 8.65.05.05.1.03.1.03a.1.1 0 00.06-.1c1.06-10.6-1.11-13.42-1.11-13.42-.32.02-1.19.23-1.19.23zm8.299 2.27s-.49-1.8-2.44-2.28c0 0-.57-.14-1.17-.22 0 0-2.18 2.81-1.12 13.43.01.07.06.08.06.08.07.03.1-.03.1-.03.72-1.03 3.9-5.76 4.55-8.64 0 0 .36-1.4.02-2.34zm-2.92 13.07s-.07 0-.09.05c0 0-.01.07.03.1.7.51 2.85 2 3.88 2.3 0 0 .16.05.43.06h.14c.69-.02 1.9-.37 3-2.26l-7.4-.25zm7.83-8.41c.14-2.06-1.94-3.97-1.94-3.98 0 0-3.85 4.66-6.67 10.8 0 0-.03.08.02.13l.04.01h.06c1.06-.53 5.46-2.77 7.28-4.54 0 0 1.15-.93 1.21-2.42zm1.52 2.14s-6.28 3.37-9.52 5.55c0 0-.05.04-.03.11 0 0 .03.06.07.06 1.16 0 5.56 0 5.67-.02 0 0 .57-.02 1.27-.29 0 0 1.56-.5 2.37-2.27 0 0 .73-1.45.17-3.14z"/></svg>',
+    oracle: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.412 4.412h-8.82a7.588 7.588 0 0 0-.008 15.176h8.828a7.588 7.588 0 0 0 0-15.176zm-.193 12.502H7.786a4.915 4.915 0 0 1 0-9.828h8.433a4.914 4.914 0 1 1 0 9.828z"/></svg>',
   };
 
   // 用 <template> 让浏览器按 HTML foreign-content 规则正确解析出带 SVG 命名空间的节点
@@ -10359,6 +12558,8 @@ window.AliyunEmrView = (function () {
     { id: 'azure', label: 'Azure HDInsight', dataKey: 'azure', view: window.AzureHdinsightView, logo: PROVIDER_LOGOS.azure },
     { id: 'gcp', label: 'GCP Dataproc', dataKey: 'gcp', view: window.GcpDataprocView, logo: PROVIDER_LOGOS.gcp },
     { id: 'aliyun', label: 'Alibaba Cloud EMR', dataKey: 'aliyun', view: window.AliyunEmrView, logo: PROVIDER_LOGOS.aliyun },
+    { id: 'huawei', label: 'Huawei Cloud MRS', dataKey: 'huawei', view: window.HuaweiMrsView, logo: PROVIDER_LOGOS.huawei },
+    { id: 'oracle', label: 'Oracle BDS', dataKey: 'oracle', view: window.OracleBdsView, logo: PROVIDER_LOGOS.oracle },
   ];
 
   function init() {

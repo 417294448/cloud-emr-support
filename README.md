@@ -17,10 +17,12 @@ Currently covers:
 - **Azure HDInsight**
 - **GCP Dataproc** (Managed Service for Apache Spark)
 - **Alibaba Cloud EMR on ECS**
+- **Huawei Cloud MRS** (MapReduce Service)
+- **Oracle Big Data Service** (ODH)
 
 ## Why a Skill, not just a static page
 
-Vendor release docs change on their own schedule — new minor versions ship, old releases retire, support windows get extended. Hand-maintaining that across four different documentation sites (four different page layouts, three different fetch quirks) doesn't scale. The skill encodes, per provider, exactly which pages to read, which tables matter, and how to turn them into structured JSON — so refreshing the console is a single, repeatable, on-demand operation instead of manual re-transcription every time a vendor ships a release.
+Vendor release docs change on their own schedule — new minor versions ship, old releases retire, support windows get extended. Hand-maintaining that across six different documentation sites (six different page layouts, each with its own fetch quirks) doesn't scale. The skill encodes, per provider, exactly which pages to read, which tables matter, and how to turn them into structured JSON — so refreshing the console is a single, repeatable, on-demand operation instead of manual re-transcription every time a vendor ships a release.
 
 The generated console (`index.html`) is just the *artifact* of running the skill — a snapshot of "what the vendor docs said as of the last refresh." The skill itself is the actual capability this repo provides.
 
@@ -59,20 +61,31 @@ The generated console (`index.html`) is just the *artifact* of running the skill
 ├── aliyun-emr-queries.js
 ├── aliyun-emr-view.js
 │
+├── huawei-mrs-application-version-info.json      # Huawei Cloud MRS data source
+├── huawei-mrs-queries.js
+├── huawei-mrs-view.js
+│
+├── oracle-bds-application-version-info.json      # Oracle Big Data Service data source
+├── oracle-bds-queries.js
+├── oracle-bds-view.js
+│
 ├── data/                            # *-data.js compiled from the JSON sources (build output — do not edit by hand)
 ├── scripts/
 │   ├── build-data.js                # Compiles each provider's JSON into data/*-data.js
+│   ├── fetch-*.py                   # Per-provider scrapers that re-fetch the vendor docs into JSON
 │   ├── verify-aws-emr-queries.js    # Self-tests for each provider's query logic
 │   ├── verify-azure-hdinsight-queries.js
 │   ├── verify-gcp-dataproc-queries.js
-│   └── verify-aliyun-emr-queries.js
+│   ├── verify-aliyun-emr-queries.js
+│   ├── verify-huawei-mrs-queries.js
+│   └── verify-oracle-bds-queries.js
 │
 └── docs/superpowers/                # Design/planning artifacts from the project's original build-out (plans, specs)
 ```
 
 ## Running the Skill
 
-Ask Claude Code to refresh the console — e.g. "re-fetch the latest EMR/HDInsight/Dataproc/Aliyun EMR version info" or "rebuild the console" — and it invokes `build-emr-console`. The skill documents, per provider, exactly which docs pages/tables to read and how to turn them into JSON, so it can re-run this refresh indefinitely as vendors ship new releases without any of that knowledge living only in someone's head.
+Ask Claude Code to refresh the console — e.g. "re-fetch the latest EMR/HDInsight/Dataproc/Aliyun EMR/Huawei MRS/Oracle BDS version info" or "rebuild the console" — and it invokes `build-emr-console`. The skill documents, per provider, exactly which docs pages/tables to read and how to turn them into JSON, so it can re-run this refresh indefinitely as vendors ship new releases without any of that knowledge living only in someone's head.
 
 Under the hood, a refresh does:
 
@@ -95,3 +108,5 @@ The console itself is a pure static page with no build tooling or third-party de
 | Azure HDInsight | [HDInsight component versioning](https://learn.microsoft.com/en-us/azure/hdinsight/hdinsight-component-versioning) |
 | GCP Dataproc | [Managed Service for Apache Spark image versions](https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists) |
 | Alibaba Cloud EMR on ECS | [EMR on ECS release versions](https://help.aliyun.com/zh/emr/emr-on-ecs/product-overview/emr-on-ecs-release-version/), [Lifecycle policies](https://help.aliyun.com/zh/emr/emr-on-ecs/product-overview/lifecycle-policies-for-emr-on-ecs) |
+| Huawei Cloud MRS | [MRS component versions](https://support.huaweicloud.com/intl/zh-cn/productdesc-mrs/mrs_08_0005.html), [MRS cluster version lifecycle](https://support.huaweicloud.com/intl/zh-cn/bulletin-mrs/mrs_13_000014.html) |
+| Oracle Big Data Service | [Big Data Service overview (BDS releases & ODH component versions)](https://docs.oracle.com/en-us/iaas/Content/bigdata/overview.htm) |

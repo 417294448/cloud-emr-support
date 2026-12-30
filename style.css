@@ -208,9 +208,17 @@ body {
   display: flex;
   gap: 2px;
   padding: 0 32px;
+  /* 厂商 tab 增多后窄屏放不下，横向滚动而不是挤压换行 */
+  overflow-x: auto;
+  scrollbar-width: thin;
   background: var(--bg-elevated);
   border-bottom: 1px solid var(--border);
   transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.provider-tab-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .sub-tab-bar {
