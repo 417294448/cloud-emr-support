@@ -2,7 +2,7 @@
 // 数据源: oracle-bds-application-version-info.json
 window.CLOUD_DATA = window.CLOUD_DATA || {};
 window.CLOUD_DATA.oracle = {
-  "dataAsOf": "2026-12-30",
+  "dataAsOf": "2026-12-31",
   "standardSupportPolicy": {
     "source": "https://docs.oracle.com/en-us/iaas/Content/bigdata/overview.htm",
     "note": {
